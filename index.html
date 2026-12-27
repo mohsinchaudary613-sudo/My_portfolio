@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muhammad Mohsin</title>
-<meta name="claude:search" content="Portfolio website of Muhammad Mohsin, a freelance AI automation developer and ICT student. The first screen is a 3D workflow you can drag, with a signal travelling from a phone call to an AI agent, a calendar and an email. Below are freelance services, a viewer of five n8n workflow diagrams with clickable steps and clean JSON to copy, four project cards, four Retell AI voice agents with a clickable conversation flow, a layered 3D skills stack, an about section and a contact form. The background is living coloured light that shifts with each section, in light and dark modes.">
+<meta name="claude:search" content="Portfolio website of Muhammad Mohsin, a freelance AI automation developer and ICT student. The first screen is a 3D workflow you can drag, with a signal travelling from a phone call to an AI agent, a calendar and an email. Below are freelance services, a viewer of five n8n workflow diagrams with clickable steps and clean JSON to copy, four project cards, four Retell AI voice agents with clickable state and conversation diagrams, a layered 3D skills stack, an about section and a contact form. The background is living coloured light that shifts with each section, in light and dark modes.">
 <script>try{document.documentElement.dataset.mode=localStorage.getItem('mode')||'dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
@@ -182,6 +182,16 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .ask button{min-height:46px;text-align:left;padding:9px 14px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;transition:border-color .2s,background .2s}
 .ask button:hover{border-color:var(--ink)}.ask button[aria-pressed=true]{background:var(--sig);border-color:var(--sig);color:var(--onsig)}
 @media(max-width:860px){.map{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:16px}.begin{justify-self:start}.map>svg{display:none}.ends{gap:14px}}
+.states{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 34px}
+.states li{position:relative}.states li:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:34px;border-top:3px dashed var(--line)}
+.states li.past:not(:last-child)::after{border-color:var(--sig)}
+.states button{width:100%;min-height:74px;padding:12px 16px;text-align:left;display:flex;gap:12px;align-items:center;border-radius:14px;border:2px solid var(--line);background:var(--solid);font-weight:600;line-height:1.3;transition:border-color .3s,box-shadow .3s,background .3s}
+.states button::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--line);transition:background .3s}
+.states button:hover{border-color:var(--ink)}.states .past button::before{background:var(--sig)}
+.states button[aria-pressed=true]{border-color:var(--sig);box-shadow:0 16px 44px -20px var(--sig);background:color-mix(in srgb,var(--sig) 22%,var(--solid))}.states button[aria-pressed=true]::before{background:var(--sig);box-shadow:0 0 0 6px color-mix(in srgb,var(--sig) 30%,transparent)}
+.now2{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:24px}.now2 p{font-size:18px;min-height:1.6em}
+@media(max-width:860px){.states{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px}.states li:not(:last-child)::after{width:26px}}
+@media(max-width:480px){.states{grid-template-columns:minmax(0,1fr);gap:20px}.states button{min-height:56px}.states li:not(:last-child)::after{left:22px;top:100%;width:0;height:20px;border-top:0;border-left:3px dashed var(--line)}}
 .demo{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;margin-top:28px}.demo p{color:var(--soft)}
 @media(max-width:1080px){.agents{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.agents{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -189,10 +199,13 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
   <div class="head"><h2>Voice agents on Retell AI</h2><p>Four agents, built in three different ways, from one simple prompt to a mapped conversation.</p></div>
   <div class="agents">
     <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><circle class="ring" cx="120" cy="100" r="46" fill="none" stroke="#4de1ff" stroke-width="3"/><circle class="ring" cx="120" cy="100" r="46" fill="none" stroke="#4de1ff" stroke-width="3"/><circle cx="120" cy="100" r="42" fill="#3d7bff"/><path d="M110 80h20v10h10v20h-10v10h-20v-10h-10V90h10z" fill="#fff"/></svg><h3>Medical clinic agent</h3><p class="type">Single prompt</p><p>A voice agent for a medical clinic. One set of instructions guides the whole call.</p></div>
-    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><path class="flow" d="M58 122 120 64l62 58z" fill="none" stroke="#b79bff" stroke-width="3"/><circle class="hop" cx="58" cy="122" r="25" fill="#4b3cc4"/><circle class="hop" cx="120" cy="64" r="25" fill="#4b3cc4"/><circle class="hop" cx="182" cy="122" r="25" fill="#4b3cc4"/></svg><h3>Multi-state agent</h3><p class="type">Multi-prompt</p><p>The call moves between states, and each state has its own instructions.</p></div>
+    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><path class="flow" d="M58 122 120 64l62 58z" fill="none" stroke="#b79bff" stroke-width="3"/><circle class="hop" cx="58" cy="122" r="25" fill="#4b3cc4"/><circle class="hop" cx="120" cy="64" r="25" fill="#4b3cc4"/><circle class="hop" cx="182" cy="122" r="25" fill="#4b3cc4"/></svg><h3>Multi-state agent</h3><p class="type">Multi-prompt</p><p>An order-taking agent. The call moves through eight states, and each state has its own instructions.</p></div>
     <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><g class="flow" fill="none" stroke="#ffb54d" stroke-width="3"><path d="M74 100h28M146 100c26 0 14-46 40-46M146 100c26 0 14 46 40 46"/></g><rect x="26" y="78" width="48" height="44" rx="12" fill="#ff6a5e"/><rect x="102" y="78" width="44" height="44" rx="12" fill="#ffb54d"/><rect x="186" y="34" width="40" height="40" rx="12" fill="#ff4f9a"/><rect x="186" y="126" width="40" height="40" rx="12" fill="#ff4f9a"/><path d="M38 93h24M38 103h15" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M115 100h18M126 92l8 8-8 8" fill="none" stroke="#22020f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Conversation flow agent</h3><p class="type">Conversation flow</p><p>A customer support agent. It welcomes the caller, then moves to iPhone or MacBook support, depending on what they say.</p></div>
     <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><g class="bars" fill="#ff4f9a"><rect x="22" y="80" width="9" height="40" rx="4"/><rect x="38" y="66" width="9" height="68" rx="4" style="animation-delay:-.3s"/><rect x="54" y="84" width="9" height="32" rx="4" style="animation-delay:-.5s"/><rect x="177" y="84" width="9" height="32" rx="4" style="animation-delay:-.2s"/><rect x="193" y="66" width="9" height="68" rx="4" style="animation-delay:-.6s"/><rect x="209" y="80" width="9" height="40" rx="4" style="animation-delay:-.4s"/></g><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M104 48l28 68M136 48l-28 68" stroke="#cfd6ff"/><circle cx="100" cy="132" r="15" stroke="#ffb54d"/><circle cx="140" cy="132" r="15" stroke="#ffb54d"/></g><circle cx="120" cy="87" r="4" fill="#14103a"/></svg><h3>Haircut voice agent</h3><p class="type">Single prompt</p><p>A voice agent for a haircut business. One set of instructions guides the whole call.</p></div>
   </div>
+  <div class="cflow"><h3>Inside the multi-state agent</h3><p>Follow an order from the start of the call, or select any state.</p>
+    <ol class="states" id="states"></ol>
+    <div class="now2"><button class="btn" id="nextstate">Next state</button><p id="stateinfo" role="status"></p></div></div>
   <div class="cflow"><h3>Inside the conversation flow agent</h3><p>Choose what the caller says and see which step the agent moves to.</p>
     <div class="map">
       <span class="begin">Begin</span>
@@ -323,11 +336,13 @@ footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);color:var(--s
 <section class="band contact" id="contact"><div class="in">
   <div class="intro"><h2>Contact</h2><p>Need something automated? Write to me about freelance work, a project or an idea.</p>
     <a class="mail" href="mailto:hafizmohsin098@gmail.com">hafizmohsin098@gmail.com</a><button class="btn" id="copymail" type="button">Copy email address</button></div>
-  <form id="form" novalidate>
+  <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="website" novalidate>
+    <input type="hidden" name="form-name" value="contact"><p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
     <label for="who">Your name<input id="who" name="name" autocomplete="name"></label>
+    <label for="mail">Your email<input id="mail" name="email" type="email" autocomplete="email"></label>
     <label for="topic">Topic<select id="topic" name="topic"><option>General message</option><option>Freelance project</option><option>Mohsin AI Assistant</option><option>Quranic Application</option><option>n8n Automation Workflows</option><option>AI Voice Agents</option></select></label>
     <label for="msg">Message<textarea id="msg" name="message"></textarea></label>
-    <div class="acts"><button class="btn main">Open in email app</button><button class="btn" type="button" id="copymsg">Copy message</button></div>
+    <div class="acts"><button class="btn main" id="send">Send message</button><button class="btn" type="button" id="copymsg">Copy message</button></div>
     <p id="note" role="status"></p>
   </form>
 </div></section>
@@ -423,19 +438,31 @@ if(matchMedia('(hover:hover)').matches&&!calm.matches)$$('.card').forEach(c=>{
   c.onpointerleave=()=>['--rx','--ry','--px','--py'].forEach(k=>c.style.removeProperty(k))});
 $$('[data-ask]').forEach(b=>b.onclick=()=>{const t=$('#topic');t.value=b.dataset.ask;t.dispatchEvent(new Event('input',{bubbles:true}));$('#contact').scrollIntoView();$('#who').focus({preventScroll:true})});
 
+/* Multi-state agent: the eight states in call order */
+{const S=[['Start','The call begins here.'],['New order',"Takes the caller's order."],['Delivery details','Collects the delivery details.'],['Payment','Handles the payment step.'],['Confirm order','Confirms the order with the caller.'],['Order status','Helps with the status of an order.'],['Menu questions','Answers questions about the menu.'],['Human agent','Passes the call to a person.']];
+let at=0;const box=$('#states');box.innerHTML=S.map(x=>`<li><button>${x[0]}</button></li>`).join('');
+const go=k=>{at=k;[...box.children].forEach((l,i)=>{l.classList.toggle('past',i<k);l.firstChild.setAttribute('aria-pressed',i===k)});$('#stateinfo').textContent=S[k][1];$('#nextstate').textContent=k===S.length-1?'Start again':'Next state'};
+[...box.children].forEach((l,i)=>l.firstChild.onclick=()=>go(i));$('#nextstate').onclick=()=>go((at+1)%S.length);go(0)}
+
 /* Conversation flow: pick a caller's need and light up its route */
 $$('[data-go]').forEach(b=>b.onclick=()=>{const k=+b.dataset.go;$$('[data-go]').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.ends .step2').forEach((x,i)=>x.classList.toggle('on',i===k));$$('.map>svg:nth-of-type(2) .wire').forEach((x,i)=>x.classList.toggle('on',i===k))});
 
-/* Contact: a static site has no mail server, so the visitor's own email app sends it */
+/* Contact: on the live site Netlify Forms receives the message. Anywhere else the visitor's email app opens. */
 const note=t=>$('#note').textContent=t;
 const copy=async(text,ok)=>{try{await navigator.clipboard.writeText(text);note(ok)}catch(_){
   const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const done=document.execCommand('copy');a.remove();note(done?ok:'Copying is blocked here. Select the text and copy it yourself.')}};
-const letter=()=>{const bad=['#who','#msg'].filter(i=>{const f=$(i),e=!f.value.trim();f.setAttribute('aria-invalid',e);return e});
-  if(bad.length){$(bad[0]).focus();note(bad.length>1?'Add your name and a message first.':bad[0]==='#who'?'Add your name first.':'Write a message first.');return}
-  return{s:$('#topic').value+' (from '+$('#who').value.trim()+')',b:$('#msg').value.trim()+'\n\n'+$('#who').value.trim()}};
-$('#form').onsubmit=e=>{e.preventDefault();const l=letter();if(!l)return;
-  const a=document.createElement('a');a.href=`mailto:${EMAIL}?subject=${encodeURIComponent(l.s)}&body=${encodeURIComponent(l.b)}`;a.click();
+const letter=()=>{const f=[['#who','your name'],['#mail','your email address'],['#msg','a message']],bad=f.filter(([i])=>{const x=$(i),e=!x.value.trim()||i==='#mail'&&!x.checkValidity();x.setAttribute('aria-invalid',e);return e});
+  if(bad.length){$(bad[0][0]).focus();note(bad[0][0]==='#mail'&&$('#mail').value.trim()?'Check your email address.':'Add '+bad[0][1]+' first.');return}
+  const who=$('#who').value.trim();return{s:$('#topic').value+' (from '+who+')',b:$('#msg').value.trim()+'\n\n'+who+'\n'+$('#mail').value.trim()}};
+const byMail=l=>{const a=document.createElement('a');a.href=`mailto:${EMAIL}?subject=${encodeURIComponent(l.s)}&body=${encodeURIComponent(l.b)}`;a.click();
   note('Press send in your email app to finish. If nothing opened, use Copy message.')};
+$('#form').onsubmit=async e=>{e.preventDefault();const l=letter();if(!l)return;
+  if(!/\.netlify\.app$/.test(location.hostname))return byMail(l);
+  $('#send').disabled=true;note('Sending your message.');
+  try{const q=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('#form'))).toString()});if(!q.ok)throw 0;
+    $('#msg').value='';note('Message sent. I will reply to your email address.')}
+  catch(_){note('Your message was not sent. Use Copy message and email it to '+EMAIL+'.')}
+  $('#send').disabled=false};
 $('#copymsg').onclick=()=>{const l=letter();if(l)copy(`To: ${EMAIL}\nSubject: ${l.s}\n\n${l.b}`,'Message copied. Paste it into an email.')};
 $('#copymail').onclick=()=>copy(EMAIL,'Email address copied.');
 }
