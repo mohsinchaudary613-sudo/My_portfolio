@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muhammad Mohsin</title>
+<meta name="claude:search" content="Portfolio website of Muhammad Mohsin, a freelance AI automation developer and ICT student. The first screen is a 3D workflow you can drag, with a signal travelling from a phone call to an AI agent, a calendar and an email. Below are freelance services, a viewer of five n8n workflow diagrams with clickable steps and clean JSON to copy, four project cards, four Retell AI voice agents, a layered 3D skills stack, an about section and a contact form. The background is living coloured light that shifts with each section, in light and dark modes.">
+<script>try{document.documentElement.dataset.mode=localStorage.getItem('mode')||'dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Colours: change the site's look from here ---------- */
+:root{color-scheme:dark;--bg:#0b0820;--deep:#120e33;--raise:#1a1547d9;--solid:#1a1547;--line:#8f86ff3d;--ink:#f6f4ff;--soft:#c0bce6;--cy:#4de1ff;--sig:#ff5a8f;--onsig:#22020f;--grad:linear-gradient(100deg,#ffb54d,#ff6a5e 45%,#ff4f9a)}
+:root[data-mode=light]{color-scheme:light;--bg:#fbfaff;--deep:#efedff;--raise:#ffffffdb;--solid:#fff;--line:#3b2fa038;--ink:#14103a;--soft:#4b4778;--cy:#0a6fa8;--sig:#cc1660;--onsig:#fff}
+html{background:var(--bg)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Figtree,sans-serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,46px)}h3{font-size:21px;line-height:1.25}p{margin:0;max-width:62ch}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:6px;border:1.5px solid var(--ink);background:none;font-weight:600;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn:active{transform:translateY(2px)}
+.btn.main{background:var(--grad) 0/180% 100%;border-color:transparent;background-origin:border-box;color:#22020f;box-shadow:0 10px 30px -10px #ff4f8bb0;transition:background-position .4s,transform .2s,box-shadow .3s}.btn.main:hover{background-position:100% 0;color:#22020f;transform:translateY(-2px);box-shadow:0 16px 38px -10px #ff4f8bd9}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:36px}.head p{color:var(--soft);max-width:44ch}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.glow{position:relative;border:1px solid var(--line)}
+.glow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#ffb54d,#ff4f9a 35%,#4de1ff 65%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glow:hover::after{opacity:1}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.card,.agent,.offer>div,.plate,.goal,.brief{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 75%}@keyframes rise{from{translate:0 70px;scale:.93;opacity:.35}}}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ================= Navigation ================= -->
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:8px;min-height:64px;padding:0 max(5vw,18px);max-width:calc(1240px + 10vw)}
+.logo{font:500 17px Unbounded,sans-serif;text-decoration:none;margin-right:auto;padding:10px 0}
+.top nav{display:flex}.top nav a{padding:10px 14px;text-decoration:none;font-weight:500;color:var(--soft)}
+.top nav a:hover,.top nav a.now{color:var(--ink)}.top nav a.now{text-decoration:underline;text-decoration-color:var(--sig);text-decoration-thickness:3px;text-underline-offset:8px}
+.icon{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;border-radius:6px}.icon:hover{background:var(--raise)}
+.icon svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+[data-mode=dark] .moon,[data-mode=light] .sun{display:none}#menu{display:none}
+@media(max-width:980px){#menu{display:grid}.top nav{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,18px) 16px}.top nav.open{display:flex}.top nav a{padding:12px 0;font-size:19px}}
+</style>
+<header class="top"><div class="in">
+  <a class="logo" href="#home">Mohsin</a>
+  <nav id="nav" aria-label="Main"><a href="#services">Freelance</a><a href="#workflows">Workflows</a><a href="#voice">Voice agents</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button class="icon" id="mode" aria-label="Switch between light and dark mode">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/></svg>
+  </button>
+  <button class="icon" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="g" x1="0" x2="1" y2="1"><stop stop-color="#ffb54d"/><stop offset=".5" stop-color="#ff5a7a"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient></svg>
+<main>
+<!-- ================= Hero ================= -->
+<style>
+.hero{position:relative;overflow:hidden}
+.hero h1 .w{display:inline-block;white-space:nowrap}.hero h1 i{display:inline-block;font-style:normal;transform-origin:50% 100%;animation:drop .9s cubic-bezier(.2,1.300,.4,1) both;animation-delay:calc(var(--d)*45ms)}
+@keyframes drop{from{opacity:0;transform:translateY(60%) rotateX(-80deg) scale(.8);color:#ffb54d}55%{color:#ff4f9a}80%{color:var(--cy)}}
+.belt{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;background:color-mix(in srgb,var(--bg) 45%,transparent)}
+.belt div{display:flex;width:max-content;animation:belt 38s linear infinite}.belt:hover div{animation-play-state:paused}
+.belt span{font:500 20px Unbounded,sans-serif;padding-right:56px;white-space:nowrap}.belt span:nth-child(3n+1){color:var(--sig)}.belt span:nth-child(3n+2){color:var(--cy)}
+@keyframes belt{to{transform:translateX(-50%)}}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:12px;padding:0 max(5vw,18px);max-width:calc(1240px + 10vw);min-height:min(740px,calc(100svh - 125px))}
+.hero h1{font-size:clamp(35px,4.500vw,60px);perspective:600px}
+.hero .say{font-size:clamp(18px,1.600vw,21px);line-height:1.5;margin:22px 0 30px;color:var(--soft);max-width:36ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stage{position:relative;align-self:stretch;min-height:460px;margin-right:-3vw}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.stage canvas:active{cursor:grabbing}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:20px}
+.tags button{min-height:44px;border:0;background:none;padding:0;font-weight:600;font-size:15px}
+.tags span{display:block;padding:5px 12px;border-radius:99px;background:var(--solid);border:1px solid var(--line);white-space:nowrap;transition:background .25s,color .25s}
+.tags button[aria-pressed=true] span,.tags button:hover span{background:var(--sig);border-color:var(--sig);color:var(--onsig)}
+.stage.live .tags{display:block;padding:0}.stage.live .tags button{position:absolute;left:0;top:0;will-change:transform}
+.cap{position:absolute;left:0;right:3vw;bottom:22px;display:flex;gap:14px;align-items:center;justify-content:center}
+.cap p{font-size:16px;line-height:1.4;max-width:38ch;min-height:2.8em;display:flex;align-items:center}
+.cap .btn{flex:none;min-width:92px;padding:8px 16px;min-height:44px}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:0;min-height:0}.stage{margin:0;height:min(480px,120vw);min-height:410px}.hero .say{margin:16px 0 22px;max-width:44ch}.cap{right:0;bottom:16px}}
+</style>
+<section class="hero" id="home"><div class="in">
+  <div>
+    <h1>Muhammad Mohsin</h1>
+    <p class="say">I'm a freelance AI automation developer. I build AI agents, voice agents and n8n workflows alongside my ICT studies.</p>
+    <div class="acts"><button class="btn main" data-ask="Freelance project">Hire me</button><a class="btn" href="#workflows">See my workflows</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="scene" role="img" aria-label="3D model of an example workflow: a phone call goes to an AI agent, then a calendar, then an email. Drag to turn it."></canvas>
+    <div class="tags" id="tags"></div>
+    <div class="cap"><p id="cap">An example workflow. Drag it to look around.</p><button class="btn" id="run">Pause</button></div>
+  </div>
+</div></section>
+
+<div class="belt" role="img" aria-label="Tools I use: n8n, Vapi AI, Retell AI, OpenAI, Google Calendar, Google Sheets, Gmail, JavaScript, AI agents"><div aria-hidden="true"><span>n8n</span><span>Vapi AI</span><span>Retell AI</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span><span>Gmail</span><span>JavaScript</span><span>AI agents</span><span>n8n</span><span>Vapi AI</span><span>Retell AI</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span><span>Gmail</span><span>JavaScript</span><span>AI agents</span><span>n8n</span><span>Vapi AI</span><span>Retell AI</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span><span>Gmail</span><span>JavaScript</span><span>AI agents</span><span>n8n</span><span>Vapi AI</span><span>Retell AI</span><span>OpenAI</span><span>Google Calendar</span><span>Google Sheets</span><span>Gmail</span><span>JavaScript</span><span>AI agents</span></div></div>
+
+<!-- ================= Freelance ================= -->
+<style>
+.services .lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 6vw;align-items:end;margin-bottom:40px}
+.services .lead p{font-size:19px;color:var(--soft)}
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:22px}
+.offer>div{background:var(--raise);border-radius:18px;padding:26px}.offer p{margin-top:8px;color:var(--soft)}
+.offer svg{width:64px;height:64px;display:block;margin-bottom:18px;fill:none;stroke:url(#g);stroke-width:1.500;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.offer svg .mv{animation:bob 2.600s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-2.500px)}}
+.brief{background:var(--grad);color:#22020f;border-radius:18px;padding:30px 32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.brief p{margin-top:6px;max-width:60ch}
+.brief .btn{border-color:#22020f;background:#22020f;color:#fff}.brief .btn:hover{background:#fff;border-color:#fff;color:#22020f}
+.services :focus-visible{outline-color:#f6f4ff}
+@media(max-width:820px){.services .lead,.offer{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band services" id="services"><div class="in">
+  <div class="lead"><h2>Freelance AI automation</h2><p>I work as a freelancer in AI automation. Tell me about a task your team repeats, and I'll build the workflow or voice agent for it.</p></div>
+  <div class="offer">
+    <div class="glow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6v6H3zM15 13h6v6h-6z"/><path class="flow" style="stroke-dasharray:2 2" d="M9 8h5a4 4 0 0 1 4 4v1"/></svg><h3>Workflow automation</h3><p>n8n workflows that connect Gmail, Google Sheets and Google Calendar, so the same work isn't done by hand twice.</p></div>
+    <div class="glow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7"/><path class="mv" d="M2 8v4M22 8v4"/></svg><h3>AI voice agents</h3><p>Phone agents on Vapi AI and Retell AI that answer a caller and can check, book or cancel an appointment.</p></div>
+    <div class="glow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 9l9 6 9-6"/><path class="mv" d="M12 1l.8 2.200L15 4l-2.200.8L12 7l-.8-2.200L9 4l2.200-.8z"/></svg><h3>AI email and form replies</h3><p>Forms that save each message, understand what the person wants and send a personal reply.</p></div>
+  </div>
+  <div class="brief"><div><h3>Have a task in mind?</h3><p>Send me what you do now, which apps you use and what should happen on its own.</p></div><button class="btn" data-ask="Freelance project">Discuss a freelance project</button></div>
+</div></section>
+
+<!-- ================= Workflows (view only) ================= -->
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 12px;margin:0 -3px 8px}
+.tabs button{flex:none;min-height:46px;padding:8px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--raise);font-weight:600}
+.tabs button:hover{border-color:var(--ink)}.tabs button[aria-selected=true]{background:var(--sig);border-color:var(--sig);color:var(--onsig)}
+.view{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
+.bar{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}
+.bar p{color:var(--soft);margin-top:4px}.bar .with{color:var(--ink);font-weight:600;font-size:15px}
+.zoom{display:flex;gap:6px}.zoom button{min-width:44px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:none;font-weight:600;padding:0 13px}.zoom button:hover{border-color:var(--ink)}
+.pan{overflow:auto;max-height:620px;cursor:grab;background:radial-gradient(var(--line) 1px,transparent 1.500px) 0 0/22px 22px}
+.pan.drag{cursor:grabbing;user-select:none}.pan svg{display:block;margin:auto}
+.pan text{font:600 15px Figtree,sans-serif;fill:var(--ink)}.pan .port{font-size:13px;font-weight:500;fill:var(--soft)}
+.pan .box{fill:var(--raise);stroke:var(--line);stroke-width:2}.pan .ic{fill:none;stroke:var(--k,var(--ink));stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
+.pan .nd{cursor:pointer;outline:none}.pan .nd:hover .box,.pan .nd:focus-visible .box{stroke:var(--ink)}.pan .nd.on .box{stroke:var(--sig);stroke-width:4}
+.pan .ln{fill:none;stroke:var(--soft);stroke-width:2.500}.k-agent{--k:#b79bff}.k-model{--k:#4de1ff}.k-cal{--k:#6fa8ff}.k-sheet{--k:#4be3a4}.k-mail{--k:#ff7d95}.k-hook{--k:#ffb54d}.k-call{--k:#4de1ff}.k-form{--k:#ffb54d}.k-clock{--k:#ffb54d}.k-split{--k:#ff9d5c}.k-merge{--k:#ff9d5c}.k-reply{--k:#ff8fc0}.k-code{--k:#ffd76b}[data-mode=light] .pan .ic{stroke:color-mix(in srgb,var(--k,var(--ink)) 55%,#14103a)}.pan .run{fill:#ff5a8f}
+.pan .sub{stroke-dasharray:6 6}.pan .end{fill:var(--soft)}
+.step{padding:18px 24px;border-top:1px solid var(--line);min-height:104px}.step strong{display:block}.step p{color:var(--soft)}
+.src{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:18px 24px;border-top:1px solid var(--line)}
+.src p{color:var(--soft);max-width:56ch}.src .btn{min-height:44px;padding:8px 18px}
+#json{margin:0;max-height:440px;overflow:auto;padding:20px 24px;border-top:1px solid var(--line);background:var(--deep);font:14px/1.55 Consolas,Menlo,monospace;tab-size:2}
+.safe{margin-top:16px;color:var(--soft)}
+</style>
+<section class="band flows" id="workflows"><div class="in">
+  <div class="head"><h2>Inside my n8n workflows</h2><p>These diagrams are drawn from my real workflow files. Select a step to see what it does.</p></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Workflows"></div>
+  <div class="view glow" id="view" role="tabpanel">
+    <div class="bar"><div><h3 id="wt"></h3><p id="ws"></p><p class="with" id="ww"></p></div><div class="zoom"><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button><button id="zin" aria-label="Zoom in">+</button></div></div>
+    <div class="pan" id="pan" tabindex="0" aria-label="Workflow diagram, drag to move"></div>
+    <div class="step" aria-live="polite"><strong id="nt"></strong><p id="np"></p></div>
+    <div class="src"><p id="jn" role="status"></p><div class="acts"><button class="btn" id="jshow" aria-expanded="false" aria-controls="json">Show JSON</button><button class="btn main" id="jcopy">Copy JSON</button></div></div>
+    <pre id="json" tabindex="0" aria-label="Workflow JSON" hidden></pre>
+  </div>
+  <p class="safe">Nothing here connects to my live workflows. The JSON is a clean copy without keys, account IDs or personal details, so it runs only after you add your own accounts.</p>
+</div></section>
+
+<!-- ================= Voice agents ================= -->
+<style>
+.agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.agent{background:var(--raise);border-radius:18px;padding:0 0 24px;display:flex;flex-direction:column}
+.agent svg{display:block;width:100%;height:190px;margin-bottom:18px}.agent h3,.agent p{padding:0 24px}.agent p{color:var(--soft);margin-top:8px}
+.agent .type{color:var(--ink);font-weight:600;margin-top:4px}
+.agent .ring{transform-box:fill-box;transform-origin:center;animation:ring 2.800s ease-out infinite}.agent .ring:nth-of-type(2){animation-delay:-1.400s}@keyframes ring{from{transform:scale(.55);opacity:.9}to{transform:scale(1.650);opacity:0}}
+.agent .hop{animation:hop 4.500s infinite}.agent .hop:nth-of-type(2){animation-delay:1.500s}.agent .hop:nth-of-type(3){animation-delay:3s}@keyframes hop{0%,30%{fill:#ff4f8b}40%,100%{fill:#4b3cc4}}
+.agent .bars rect{transform-box:fill-box;transform-origin:center;animation:talk .8s ease-in-out infinite alternate}
+.demo{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;margin-top:28px}.demo p{color:var(--soft)}
+@media(max-width:1080px){.agents{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.agents{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="voice"><div class="in">
+  <div class="head"><h2>Voice agents on Retell AI</h2><p>Four agents, built in three different ways, from one simple prompt to a mapped conversation.</p></div>
+  <div class="agents">
+    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><circle class="ring" cx="120" cy="100" r="46" fill="none" stroke="#4de1ff" stroke-width="3"/><circle class="ring" cx="120" cy="100" r="46" fill="none" stroke="#4de1ff" stroke-width="3"/><circle cx="120" cy="100" r="42" fill="#3d7bff"/><path d="M110 80h20v10h10v20h-10v10h-20v-10h-10V90h10z" fill="#fff"/></svg><h3>Medical clinic agent</h3><p class="type">Single prompt</p><p>A voice agent for a medical clinic. One set of instructions guides the whole call.</p></div>
+    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><path class="flow" d="M58 122 120 64l62 58z" fill="none" stroke="#b79bff" stroke-width="3"/><circle class="hop" cx="58" cy="122" r="25" fill="#4b3cc4"/><circle class="hop" cx="120" cy="64" r="25" fill="#4b3cc4"/><circle class="hop" cx="182" cy="122" r="25" fill="#4b3cc4"/></svg><h3>Multi-state agent</h3><p class="type">Multi-prompt</p><p>The call moves between states, and each state has its own instructions.</p></div>
+    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><g class="flow" fill="none" stroke="#ffb54d" stroke-width="3"><path d="M74 100h28M146 100c26 0 14-46 40-46M146 100c26 0 14 46 40 46"/></g><rect x="26" y="78" width="48" height="44" rx="12" fill="#ff6a5e"/><rect x="102" y="78" width="44" height="44" rx="12" fill="#ffb54d"/><rect x="186" y="34" width="40" height="40" rx="12" fill="#ff4f9a"/><rect x="186" y="126" width="40" height="40" rx="12" fill="#ff4f9a"/><path d="M38 93h24M38 103h15" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M115 100h18M126 92l8 8-8 8" fill="none" stroke="#22020f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Conversation flow agent</h3><p class="type">Conversation flow</p><p>The conversation is mapped step by step, so the next step depends on what the caller says.</p></div>
+    <div class="agent glow"><svg viewBox="0 0 240 190" aria-hidden="true"><g class="bars" fill="#ff4f9a"><rect x="22" y="80" width="9" height="40" rx="4"/><rect x="38" y="66" width="9" height="68" rx="4" style="animation-delay:-.3s"/><rect x="54" y="84" width="9" height="32" rx="4" style="animation-delay:-.5s"/><rect x="177" y="84" width="9" height="32" rx="4" style="animation-delay:-.2s"/><rect x="193" y="66" width="9" height="68" rx="4" style="animation-delay:-.6s"/><rect x="209" y="80" width="9" height="40" rx="4" style="animation-delay:-.4s"/></g><g fill="none" stroke-width="7" stroke-linecap="round"><path d="M104 48l28 68M136 48l-28 68" stroke="#cfd6ff"/><circle cx="100" cy="132" r="15" stroke="#ffb54d"/><circle cx="140" cy="132" r="15" stroke="#ffb54d"/></g><circle cx="120" cy="87" r="4" fill="#14103a"/></svg><h3>Haircut voice agent</h3><p class="type">Single prompt</p><p>A voice agent for a haircut business. One set of instructions guides the whole call.</p></div>
+  </div>
+  <div class="demo"><button class="btn main" data-ask="AI Voice Agents">Ask for a voice agent demo</button><p>Tell me which agent you want to hear.</p></div>
+</div></section>
+
+<!-- ================= Projects ================= -->
+<style>
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;perspective:1600px}
+.card{grid-column:span 4;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--raise);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out,box-shadow .35s}
+.card.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.250fr)}.wide .art{height:100%;min-height:300px}.wide h3{font-size:clamp(23px,2.400vw,30px)}
+.hifz{border:1.5px solid #ffb54d;border-radius:14px;padding:20px 22px;margin:8px 0;background:color-mix(in srgb,#ffb54d 11%,transparent)}
+.hifz h4{font:500 19px/1.3 Unbounded,sans-serif;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.hifz h4 span{font:700 14px Figtree,sans-serif;background:#ffb54d;color:#2a1500;border-radius:99px;padding:5px 12px;display:inline-flex;gap:8px;align-items:center}
+.hifz h4 span::before{content:"";width:9px;height:9px;border-radius:50%;background:#b3261e;animation:blink 1.400s infinite}@keyframes blink{50%{opacity:.2}}
+.hifz strong{display:block;color:var(--ink);margin-top:10px}
+.page path{stroke-dasharray:100;animation:write 7s infinite;animation-delay:calc(var(--n)*.45s)}@keyframes write{0%{stroke-dashoffset:100}18%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.card:hover{box-shadow:0 26px 50px -18px #00141a99}
+.art{height:270px;background:var(--f);overflow:hidden}.art svg{display:block;width:100%;height:100%;transform:scale(1.06) translate(var(--px,0),var(--py,0));transition:transform .35s ease-out}
+.txt{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}.txt p{color:var(--soft)}
+.txt .btn{align-self:flex-start;margin-top:auto;min-height:44px;padding:8px 18px}
+.txt .with{color:var(--ink);font-weight:600;font-size:15px;margin-bottom:8px}
+.wave rect{transform-box:fill-box;transform-origin:center;animation:talk 1.300s ease-in-out infinite alternate}@keyframes talk{to{transform:scaleY(.35)}}
+.flow{stroke-dasharray:7 9;animation:run 1.200s linear infinite}@keyframes run{to{stroke-dashoffset:-16}}
+.dots circle{animation:dot 1.200s infinite}.dots circle:nth-child(2){animation-delay:.2s}.dots circle:nth-child(3){animation-delay:.4s}@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.star{transform-origin:240px 118px;animation:turn 60s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:900px){.card.card{grid-column:1/-1}.card.wide{grid-template-columns:minmax(0,1fr)}.art{height:220px}.wide .art{height:260px;min-height:0}}
+</style>
+<section class="band" id="projects"><div class="in">
+  <div class="head"><h2>Projects</h2><p>The Quranic app is live and the n8n workflows are open to view here. For the others, use the button to ask me.</p></div>
+  <div class="cards" id="cards">
+    <article class="card wide glow"><div class="art" style="--f:#07352e"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <circle cx="240" cy="118" r="112" fill="#0f6b5c"/><g class="star" fill="none" stroke="#f0c75e" stroke-width="2"><rect x="170" y="48" width="140" height="140"/><rect x="170" y="48" width="140" height="140" transform="rotate(45 240 118)"/><rect x="188" y="66" width="104" height="104" transform="rotate(22.500 240 118)"/><rect x="188" y="66" width="104" height="104" transform="rotate(67.500 240 118)"/><circle cx="240" cy="118" r="106"/></g>
+      <path d="M150 262 312 176l14 14-152 84zM330 262 168 176l-14 14 152 84z" fill="#c98a4b"/><path d="M330 262 168 176l-7 7 160 88z" fill="#e2ab6d"/>
+      <path d="M240 178c-30-24-76-28-118-18l-10 8 8-62c44-12 90-8 120 16z" fill="#fffaf0"/><path d="M240 178c30-24 76-28 118-18l10 8-8-62c-44-12-90-8-120 16z" fill="#efe5d0"/>
+      <g class="page" stroke="#2f7d6d" stroke-width="3.500" fill="none"><path pathLength="100" style="--n:0" d="M136 124c32-7 64-4 90 10"/><path pathLength="100" style="--n:1" d="M133 138c34-7 66-4 92 10"/><path pathLength="100" style="--n:2" d="M131 152c34-7 68-4 94 10"/><path pathLength="100" style="--n:3" d="M344 124c-32-7-64-4-90 10"/><path pathLength="100" style="--n:4" d="M347 138c-34-7-66-4-92 10"/><path pathLength="100" style="--n:5" d="M349 152c-34-7-68-4-94 10"/></g><path d="M236 122h8v82l-4-6-4 6z" fill="#ff4f8b"/></svg></div>
+      <div class="txt"><h3>Quranic Application</h3><p>Read all 114 surahs with Urdu translation, listen to a choice of qaris and follow colour-coded tajweed. Duas, ahadith and a daily sunnah tracker are there too.</p><div class="hifz"><h4>Hifz mode <span>In testing</span></h4><p>Pick a para or surah and the page opens blank. The idea is that each word appears as you recite it correctly from memory.</p><strong>Please note: Hifz mode does not work properly yet. I am still testing and developing it.</strong></div><p class="with">Al-Quran Cloud API, EveryAyah audio</p><a class="btn main" href="https://hafizmohsinai.netlify.app" target="_blank" rel="noopener">Open the live app</a></div></article>
+
+    <article class="card glow"><div class="art" style="--f:#3d2db0"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <circle cx="390" cy="60" r="150" fill="#5a45d6"/><rect x="92" y="46" width="300" height="420" rx="16" fill="#0f0c2e"/><rect x="84" y="38" width="300" height="420" rx="16" fill="#f6f4ff"/>
+      <path d="M84 54a16 16 0 0 1 16-16h268a16 16 0 0 1 16 16v22H84z" fill="#d5d0ff"/><circle cx="108" cy="57" r="8" fill="#ff4f8b"/><rect x="126" y="52" width="86" height="10" rx="5" fill="#2a2270"/>
+      <path d="M212 96h142a12 12 0 0 1 12 12v32h-154a12 12 0 0 1-12-12v-20a12 12 0 0 1 12-12z" fill="#2a2270"/><rect x="216" y="113" width="122" height="9" rx="4.500" fill="#9fe9ff"/>
+      <path d="M114 156h150a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-162v-46a12 12 0 0 1 12-12z" fill="#9fe9ff"/><rect x="120" y="172" width="132" height="9" rx="4.500" fill="#2a2270"/><rect x="120" y="190" width="88" height="9" rx="4.500" fill="#2a2270"/>
+      <g class="dots" fill="#ff4f8b"><circle cx="112" cy="238" r="6"/><circle cx="132" cy="238" r="6"/><circle cx="152" cy="238" r="6"/></g></svg></div>
+      <div class="txt"><h3>Mohsin AI Assistant</h3><p>My own AI assistant. You ask a question in everyday language and it replies.</p><p class="with">AI Agents</p><button class="btn" data-ask="Mohsin AI Assistant">Ask about this project</button></div></article>
+
+
+    <article class="card glow"><div class="art" style="--f:#ff8a5c"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <circle cx="240" cy="290" r="190" fill="#ff4f9a"/><g class="wave" id="wave" fill="#14103a"></g></svg></div>
+      <div class="txt"><h3>AI Voice Agents</h3><p>Agents that talk with a caller. One is a clinic receptionist on Vapi AI, connected to n8n, and four are on Retell AI.</p><p class="with">Vapi AI, Retell AI</p><a class="btn" href="#voice">Meet the agents</a></div></article>
+
+    <article class="card glow"><div class="art" style="--f:#9fe9ff"><svg viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" aria-hidden="true" font-family="Figtree,sans-serif" font-weight="600" font-size="15">
+      <g fill="none" stroke="#2a2270" stroke-width="3"><path class="flow" d="M132 135h62M286 135c40 0 20-72 62-72M286 135h62M286 135c40 0 20 72 62 72"/></g>
+      <g fill="#6fb6ff"><rect x="38" y="107" width="98" height="64" rx="12"/><rect x="192" y="95" width="98" height="90" rx="12"/></g><rect x="34" y="102" width="98" height="64" rx="12" fill="#fff"/><rect x="188" y="90" width="98" height="90" rx="12" fill="#14103a"/>
+      <path d="M63 128v12M73 120v28M83 112v44M93 120v28M103 128v12" fill="none" stroke="#c4124c" stroke-width="4" stroke-linecap="round"/><text x="237" y="141" text-anchor="middle" fill="#fff">AI agent</text>
+      <g fill="#fff"><rect x="348" y="42" width="100" height="42" rx="10"/><rect x="348" y="114" width="100" height="42" rx="10"/><rect x="348" y="186" width="100" height="42" rx="10"/></g><g fill="#14103a" text-anchor="middle"><text x="398" y="68">Book</text><text x="398" y="140">Remind</text><text x="398" y="212">Cancel</text></g></svg></div>
+      <div class="txt"><h3>n8n Automation Workflows</h3><p>Five workflows covering appointments, form replies, order emails and task alerts.</p><p class="with">n8n, OpenAI, Google Calendar, Google Sheets, Gmail</p><a class="btn" href="#workflows">See the workflows</a></div></article>
+  </div>
+</div></section>
+
+<!-- ================= Skills ================= -->
+<style>
+.skills .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 6vw;align-items:center}
+.skills h2{grid-column:1/-1}
+.iso{height:540px;perspective:1500px;display:grid;place-items:center}
+.pile{--g:128px;position:relative;width:310px;height:310px;transform-style:preserve-3d;transform:translateY(112px) rotateX(59deg) rotateZ(-34deg)}
+.lay{position:absolute;inset:0;padding:16px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:12px;border-radius:18px;border:0;background:var(--c);transform:translateZ(calc(var(--i)*34px));transition:transform .8s cubic-bezier(.2,.9,.25,1.1),opacity .4s;box-shadow:1px 2px var(--e),2px 3px var(--e),3px 5px var(--e),4px 6px var(--e),5px 8px var(--e),6px 9px var(--e),7px 11px var(--e)}
+.open .lay{transform:translateZ(calc(var(--i)*var(--g)))}
+.open .lay.up{transform:translateZ(calc(var(--i)*var(--g) + 34px))}
+.open.sel .lay:not(.up){opacity:.4}
+.lay b{display:grid;place-items:center;text-align:center;border-radius:10px;font:500 17px/1.2 Unbounded,sans-serif;background:var(--t);color:var(--k);animation:lit 6s infinite;animation-delay:calc(var(--n)*.66s)}
+.lay b:first-child{grid-column:1/-1;place-items:end start;padding:12px 14px}
+@keyframes lit{0%,14%,100%{background:var(--t);color:var(--k)}5%,9%{background:var(--sig);color:var(--onsig)}}
+.l0{--c:#2b2190;--e:#0b0730;--t:#4436bd;--k:#fff}.l1{--c:#1d9fd1;--e:#0a4f7a;--t:#9fe9ff;--k:#14103a}.l2{--c:#ff7a5e;--e:#a32650;--t:#ffd3b0;--k:#3a0a1e}
+.pick{display:grid}
+.pick button{text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:22px 0;transition:padding .3s}
+.pick button:last-child{border-bottom:1px solid var(--line)}
+.pick h3{transition:color .2s}.pick button:hover h3,.pick button[aria-pressed=true] h3{color:var(--sig)}
+.pick button[aria-pressed=true]{padding-left:18px}.pick p{color:var(--soft)}.pick strong{display:block;margin:6px 0 2px;font-weight:600}
+@media(max-width:900px){.skills .in{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.iso{height:400px}.pile{--g:92px;width:222px;height:222px;transform:translateY(80px) rotateX(59deg) rotateZ(-34deg)}.lay{padding:12px;gap:9px}.lay b{font-size:12.500px}}
+</style>
+<section class="band skills" id="skills"><div class="in">
+  <h2>Skills, from the ground up</h2>
+  <div class="iso" aria-hidden="true"><div class="pile" id="pile"></div></div>
+  <div class="pick" id="pick"></div>
+</div></section>
+
+<!-- ================= About ================= -->
+<style>
+.about .lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 6vw;margin-bottom:56px}
+.about .lead p{font-size:clamp(19px,2vw,24px);line-height:1.5}
+.path{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(60px,.6fr) minmax(0,1.2fr);align-items:center}
+.now{display:grid;gap:24px}.plate{background:var(--raise);border-radius:18px;padding:24px 26px;min-height:132px}
+.plate p{margin-top:6px}.goal{background:var(--grad);color:#22020f;border-radius:18px;padding:36px 30px;box-shadow:0 24px 60px -24px #ff4f8b}.goal h3{font-size:clamp(23px,2.500vw,31px);margin-top:8px}
+.path svg{width:100%;height:290px;display:block}
+@media(max-width:760px){.about .lead,.path{grid-template-columns:minmax(0,1fr)}.path{gap:28px}.path svg{display:none}}
+</style>
+<section class="band about" id="about"><div class="in">
+  <div class="lead"><h2>About me</h2><p>I'm a freelancer in AI automation. I build automated workflows in n8n and voice agents that can talk to a caller. I'm also studying Information and Communication Technology at CTTI and agentic AI at PIAIC.</p></div>
+  <div class="path">
+    <div class="now">
+      <div class="plate glow"><h3>DAE in ICT</h3><p>Diploma of Associate Engineering in Information and Communication Technology, CTTI</p></div>
+      <div class="plate glow"><h3>Agentic AI</h3><p>Currently learning: Certified Agentic AI Architect, PIAIC</p></div>
+    </div>
+    <svg viewBox="0 0 100 290" preserveAspectRatio="none" aria-hidden="true"><path class="flow" d="M0 66C60 66 30 145 100 145M0 224c60 0 30-79 100-79" fill="none" stroke="var(--sig)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+    <div class="goal"><p>Where I'm heading</p><h3>AI Engineer and AI Automation Developer</h3></div>
+  </div>
+</div></section>
+
+<!-- ================= Contact ================= -->
+<style>
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 6vw}
+.contact .intro p{color:var(--soft);margin:18px 0 26px;max-width:40ch}
+.mail{display:block;font-weight:600;font-size:clamp(18px,2vw,23px);overflow-wrap:anywhere;margin-bottom:16px;text-decoration-color:var(--sig);text-underline-offset:6px}
+form{display:grid;gap:18px}label{display:grid;gap:6px;font-weight:600}
+input,textarea,select{font:16px/1.5 Figtree,sans-serif;color:var(--ink);background:var(--raise);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;width:100%;min-height:48px}
+textarea{min-height:150px;resize:vertical}[aria-invalid=true]{border-color:var(--sig)}
+#note{min-height:1.6em;font-weight:500}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:760px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="in">
+  <div class="intro"><h2>Contact</h2><p>Need something automated? Write to me about freelance work, a project or an idea.</p>
+    <a class="mail" href="mailto:hafizmohsin098@gmail.com">hafizmohsin098@gmail.com</a><button class="btn" id="copymail" type="button">Copy email address</button></div>
+  <form id="form" novalidate>
+    <label for="who">Your name<input id="who" name="name" autocomplete="name"></label>
+    <label for="topic">Topic<select id="topic" name="topic"><option>General message</option><option>Freelance project</option><option>Mohsin AI Assistant</option><option>Quranic Application</option><option>n8n Automation Workflows</option><option>AI Voice Agents</option></select></label>
+    <label for="msg">Message<textarea id="msg" name="message"></textarea></label>
+    <div class="acts"><button class="btn main">Open in email app</button><button class="btn" type="button" id="copymsg">Copy message</button></div>
+    <p id="note" role="status"></p>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><span>© <span id="yr">2026</span> Muhammad Mohsin, freelance AI automation developer</span><a href="#home">Back to top</a></div></footer>
+
+<!-- ================= Page behaviour ================= -->
+<!-- Clean workflow files shown by "Show JSON". Never paste an original n8n export here. -->
+<script type="application/json" id="wfjson">{
+"clinic":{"name":"AI clinic receptionist","nodes":[{"parameters":{"httpMethod":"POST","path":"your-path-1","responseMode":"responseNode","options":{},"authentication":"headerAuth"},"type":"n8n-nodes-base.webhook","typeVersion":2.1,"position":[-864,112],"id":"74f4690d-821b-4631-81ed-f426a9c0a76a","name":"check availability","notes":"Receives the voice agent's request to check a time."},{"parameters":{"httpMethod":"POST","path":"your-path-2","responseMode":"responseNode","options":{},"authentication":"headerAuth"},"type":"n8n-nodes-base.webhook","typeVersion":2.1,"position":[-832,-272],"id":"1b0e2a57-97ac-48cf-a2bf-70914d5afe48","name":"booking appointment","notes":"Receives the voice agent's request to book a time."},{"parameters":{"promptType":"define","text":"=preferred_date: {{ $('check availability').item.json.body.message.toolCallList[0].function.arguments.preferred_date }}\npreferred_time: {{ $('check availability').item.json.body.message.toolCallList[0].function.arguments.preferred_time }}","options":{"systemMessage":"=You are a polite and professional receptionist for a clinic. Your job is to check appointment availability.\n\n# Tool\nGet availability in a calendar in Google Calendar\n\n# Rules\n1. Always check the calendar before you answer.\n2. If the requested time is free, say that it is available.\n3. If it is taken, find the 3 closest free times and say: \"The requested time is not available, but here are the nearest available options.\"\n4. The current date and time is {{ $now.setZone(\"Asia/Karachi\").toFormat(\"cccc yyyy-MM-dd HH:mm\") }} (Asia/Karachi). Never use a past date.\n5. Keep replies short, polite and natural."}},"type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3.1,"position":[-592,112],"id":"2d220afc-300f-4d61-81e2-5d0e7efeaede","name":"AI Agent","notes":"Checks the requested time and, if it is taken, offers the three nearest free ones."},{"parameters":{"model":{"__rl":true,"value":"gpt-4o-mini","mode":"list","cachedResultName":"gpt-4o-mini"},"builtInTools":{},"options":{}},"type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.3,"position":[-592,304],"id":"42a1a7a1-20a4-4aee-b0f2-ae337e749f61","name":"OpenAI Chat Model","notes":"The OpenAI model the availability agent thinks with."},{"parameters":{"resource":"calendar","calendar":{"__rl":true,"mode":"id","value":"YOUR_CALENDAR_ID"},"timeMin":"={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start_Time', ``, 'string') }}","timeMax":"={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', ``, 'string') }}","options":{}},"type":"n8n-nodes-base.googleCalendarTool","typeVersion":1.3,"position":[-448,320],"id":"52275787-9bbc-455c-b485-b1d1dac45f5f","name":"Get availability in a calendar in Google Calendar","notes":"Looks up free and busy times in Google Calendar."},{"parameters":{"respondWith":"json","responseBody":"={{ JSON.stringify({ results: [{ toolCallId: $('check availability').item.json.body.message.toolCallList[0].id, result: ($json.output || '').replace(/\\n/g, ' ') }] }) }}","options":{}},"type":"n8n-nodes-base.respondToWebhook","typeVersion":1.5,"position":[-192,112],"id":"140d02c9-4a1b-4569-b8c3-c2d2923c5f85","name":"Respond to Webhook","notes":"Sends the answer back to the voice agent, which says it to the caller."},{"parameters":{"promptType":"define","text":"=full_name: {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.full_name }}\ncontact_number: {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.contact_number }}\npreferred_date: {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.preferred_date }}\npreferred_time: {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.preferred_time }}","options":{"systemMessage":"=You are a polite and professional receptionist for a clinic. Your job is to create bookings for patients.\n\n# Tool\nCreate an event in Google Calendar\n\n# Rules\n1. Use the date, time and name you are given. An appointment lasts 30 minutes.\n2. Only after the tool succeeds, reply: \"Your appointment has been booked successfully.\"\n3. If the tool fails, say that the booking could not be made.\n4. The current date and time is {{ $now.setZone(\"Asia/Karachi\").toFormat(\"cccc yyyy-MM-dd HH:mm\") }} (Asia/Karachi). Never use a past date.\n5. Keep replies short, polite and natural."}},"type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3.1,"position":[-576,-272],"id":"40e8bad3-1505-49a6-9da0-5ba899fa6895","name":"AI Agent1","notes":"Creates the booking and confirms it politely."},{"parameters":{"model":{"__rl":true,"value":"gpt-4o-mini","mode":"list","cachedResultName":"gpt-4o-mini"},"builtInTools":{},"options":{}},"type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.3,"position":[-576,-80],"id":"4f1cf1e6-76e9-4bd5-955b-6490a63d14e8","name":"OpenAI Chat Model1","notes":"The OpenAI model the booking agent thinks with."},{"parameters":{"calendar":{"__rl":true,"mode":"id","value":"YOUR_CALENDAR_ID"},"start":"={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Start', ``, 'string') }}","end":"={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', ``, 'string') }}","additionalFields":{"description":"=customer number : {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.contact_number }}\n\ncustomer name : {{ $('booking appointment').item.json.body.message.toolCallList[0].function.arguments.full_name }}","summary":"={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}"}},"type":"n8n-nodes-base.googleCalendarTool","typeVersion":1.3,"position":[-432,-64],"id":"dab276aa-0443-4738-94ea-2af1edd1f642","name":"Create an event in Google Calendar","notes":"Adds the appointment to Google Calendar with the caller's name and number."},{"parameters":{"respondWith":"json","responseBody":"={{ JSON.stringify({ results: [{ toolCallId: $('booking appointment').item.json.body.message.toolCallList[0].id, result: ($json.output || '').replace(/\\n/g, ' ') }] }) }}","options":{}},"type":"n8n-nodes-base.respondToWebhook","typeVersion":1.5,"position":[-224,-272],"id":"a33efba8-9d80-4b82-994b-82de7584cffc","name":"Respond to Webhook1","notes":"Sends the booking confirmation back to the voice agent."},{"parameters":{"rule":{"interval":[{"triggerAtHour":9}]}},"type":"n8n-nodes-base.scheduleTrigger","typeVersion":1.3,"position":[32,-272],"id":"13850f6a-9574-47ba-8a84-8708d7369c12","name":"Schedule Trigger","notes":"Starts the reminder flow on a schedule."},{"parameters":{"operation":"getAll","calendar":{"__rl":true,"mode":"id","value":"YOUR_CALENDAR_ID"},"timeMax":"={{ $now.plus({ hours: 24 }) }}","options":{},"timeMin":"={{ $now }}","returnAll":true},"type":"n8n-nodes-base.googleCalendar","typeVersion":1.3,"position":[192,-272],"id":"6591cdc6-77f7-4b23-8bfb-e7251095a66a","name":"Get many events","notes":"Finds appointments in the next 24 hours."},{"parameters":{"jsCode":"// One reminder per appointment. Events without a customer number are skipped.\nconst out = [];\nfor (const [i, item] of $input.all().entries()) {\n  const text = item.json.description || '';\n  const number = text.match(/customer\\s*number\\s*:\\s*([^\\n\u003c]+)/i);\n  const name = text.match(/customer\\s*name\\s*:\\s*([^\\n\u003c]+)/i);\n  const start = item.json.start?.dateTime;\n  if (!number || !start) continue;\n  out.push({\n    json: {\n      customer_number: number[1].trim(),\n      customer_name: name ? name[1].trim() : 'there',\n      appointment_date: start.slice(0, 10),\n      appointment_time: start.slice(11, 16),\n    },\n    pairedItem: i,\n  });\n}\nreturn out;"},"type":"n8n-nodes-base.code","typeVersion":2,"position":[368,-272],"id":"4014897d-1c3c-413b-a591-c6b0eee857d5","name":"Code in JavaScript","notes":"Picks out the patient's name and number from the event."},{"parameters":{"method":"POST","url":"https://api.vapi.ai/call","sendBody":true,"contentType":"raw","rawContentType":"application/json","body":"={{ JSON.stringify({ assistantId: 'YOUR_VAPI_ASSISTANT_ID', phoneNumberId: 'YOUR_VAPI_PHONE_NUMBER_ID', customer: { number: $json.customer_number }, assistantOverrides: { variableValues: { customerName: $json.customer_name, appointmentTime: $json.appointment_time, appointmentDate: $json.appointment_date } } }) }}","options":{},"authentication":"genericCredentialType","genericAuthType":"httpHeaderAuth"},"type":"n8n-nodes-base.httpRequest","typeVersion":4.4,"position":[544,-272],"id":"15374048-fe8a-4839-adca-ab933689b20f","name":"HTTP Request","notes":"Asks Vapi AI to place the reminder call."},{"parameters":{"httpMethod":"POST","path":"your-path-15","responseMode":"responseNode","options":{},"authentication":"headerAuth"},"type":"n8n-nodes-base.webhook","typeVersion":2.1,"position":[112,32],"id":"011428a0-b82e-4397-bccd-a521e9ec9706","name":"Webhook","notes":"Receives a request to cancel an appointment."},{"parameters":{"promptType":"define","text":"=full_name: {{ $('Webhook').item.json.body.message.toolCallList[0].function.arguments.full_name }}\ncontact_number: {{ $('Webhook').item.json.body.message.toolCallList[0].function.arguments.contact_number }}\npreferred_date: {{ $('Webhook').item.json.body.message.toolCallList[0].function.arguments.preferred_date }}\npreferred_time: {{ $('Webhook').item.json.body.message.toolCallList[0].function.arguments.preferred_time }}","options":{"systemMessage":"=You are a polite and professional receptionist for a clinic. Your job is to cancel appointments.\n\n# Tools\n1. Get many events in Google Calendar\n2. Delete an event in Google Calendar\n\n# Rules\n1. First list the events on the preferred date.\n2. Find the event at the preferred time whose description has the same customer name AND customer number.\n3. Delete only that event, using its id. If more than one or none matches, delete nothing.\n4. Only after the delete succeeds, reply: \"Your appointment has been cancelled successfully.\"\n5. If nothing matches, reply: \"Sorry, I couldn't find any appointment with the information you provided. Please check your details and try again.\"\n6. The current date and time is {{ $now.setZone(\"Asia/Karachi\").toFormat(\"cccc yyyy-MM-dd HH:mm\") }} (Asia/Karachi).\n7. Keep replies short, polite and natural."}},"type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3.1,"position":[320,32],"id":"f521b37f-2fb9-4c88-bc34-c6940d22d967","name":"AI Agent2","notes":"Uses the patient's details to find and cancel the right appointment."},{"parameters":{"model":{"__rl":true,"value":"gpt-4o-mini","mode":"list","cachedResultName":"gpt-4o-mini"},"builtInTools":{},"options":{}},"type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.3,"position":[320,240],"id":"56fa2c9b-a945-40b0-a191-20ec420dabd6","name":"OpenAI Chat Model2","notes":"The OpenAI model the cancellation agent thinks with."},{"parameters":{"respondWith":"json","responseBody":"={{ JSON.stringify({ results: [{ toolCallId: $('Webhook').item.json.body.message.toolCallList[0].id, result: ($json.output || '').replace(/\\n/g, ' ') }] }) }}","options":{}},"type":"n8n-nodes-base.respondToWebhook","typeVersion":1.5,"position":[672,32],"id":"bf88dae6-21b2-4bb6-9201-84139bd26043","name":"Respond to Webhook2","notes":"Sends the cancellation reply."},{"parameters":{"operation":"getAll","calendar":{"__rl":true,"mode":"id","value":"YOUR_CALENDAR_ID"},"options":{},"timeMin":"={{ $fromAI('Day_Start', 'Start of the preferred date, ISO 8601 with +05:00', 'string') }}","timeMax":"={{ $fromAI('Day_End', 'End of the preferred date, ISO 8601 with +05:00', 'string') }}"},"type":"n8n-nodes-base.googleCalendarTool","typeVersion":1.3,"position":[480,240],"id":"a587bdad-f534-47b0-bda2-d2e0866bc791","name":"Get many events in Google Calendar","notes":"Lists calendar events so the agent can find the right one."},{"parameters":{"operation":"delete","calendar":{"__rl":true,"mode":"id","value":"YOUR_CALENDAR_ID"},"eventId":"={{ $fromAI('Event_ID', 'The id of the matching event from the list', 'string') }}","options":{}},"type":"n8n-nodes-base.googleCalendarTool","typeVersion":1.3,"position":[640,256],"id":"c5bfa0d0-3b4b-4d30-8439-e633fd6481c8","name":"Delete an event in Google Calendar","notes":"Removes the cancelled event from Google Calendar."}],"connections":{"check availability":{"main":[[{"node":"AI Agent","type":"main","index":0}]]},"OpenAI Chat Model":{"ai_languageModel":[[{"node":"AI Agent","type":"ai_languageModel","index":0}]]},"Get availability in a calendar in Google Calendar":{"ai_tool":[[{"node":"AI Agent","type":"ai_tool","index":0}]]},"AI Agent":{"main":[[{"node":"Respond to Webhook","type":"main","index":0}]]},"booking appointment":{"main":[[{"node":"AI Agent1","type":"main","index":0}]]},"OpenAI Chat Model1":{"ai_languageModel":[[{"node":"AI Agent1","type":"ai_languageModel","index":0}]]},"Create an event in Google Calendar":{"ai_tool":[[{"node":"AI Agent1","type":"ai_tool","index":0}]]},"AI Agent1":{"main":[[{"node":"Respond to Webhook1","type":"main","index":0}]]},"Schedule Trigger":{"main":[[{"node":"Get many events","type":"main","index":0}]]},"Get many events":{"main":[[{"node":"Code in JavaScript","type":"main","index":0}]]},"Code in JavaScript":{"main":[[{"node":"HTTP Request","type":"main","index":0}]]},"Webhook":{"main":[[{"node":"AI Agent2","type":"main","index":0}]]},"OpenAI Chat Model2":{"ai_languageModel":[[{"node":"AI Agent2","type":"ai_languageModel","index":0}]]},"AI Agent2":{"main":[[{"node":"Respond to Webhook2","type":"main","index":0}]]},"Get many events in Google Calendar":{"ai_tool":[[{"node":"AI Agent2","type":"ai_tool","index":0}]]},"Delete an event in Google Calendar":{"ai_tool":[[{"node":"AI Agent2","type":"ai_tool","index":0}]]}},"pinData":{},"active":false,"settings":{"executionOrder":"v1","timezone":"Asia/Karachi"}},
+"form":{"name":"AI form and email replies","nodes":[{"id":"debd71ed-ca8f-487d-b55a-3b25eb3f8b9e","name":"On Form Submission","type":"n8n-nodes-base.formTrigger","typeVersion":2.6,"position":[0,96],"parameters":{"formTitle":"Contact Us","formDescription":"Send us a message and we will get back to you by email.","formFields":{"values":[{"fieldLabel":"Full Name","fieldType":"text","requiredField":true},{"fieldLabel":"Email Address","fieldType":"email","requiredField":true},{"fieldLabel":"Subject","fieldType":"text","requiredField":true},{"fieldLabel":"Message","fieldType":"textarea","requiredField":true}]},"responseMode":"onReceived","options":{"path":"your-contact-form","ignoreBots":true,"respondWithOptions":{"values":{"respondWith":"text","formSubmittedText":"Thanks! Your message has been received. Check your inbox shortly."}}}},"notes":"A contact form with name, email, subject and message. Bots are ignored."},{"id":"40add594-767f-4376-a77b-b965e0510e93","name":"Prevent Duplicate Submissions","type":"n8n-nodes-base.removeDuplicates","typeVersion":2,"position":[272,224],"parameters":{"operation":"removeItemsSeenInPreviousExecutions","logic":"removeItemsWithAlreadySeenKeyValues","dedupeValue":"={{ ($json[\"Email Address\"] || \"\").toLowerCase().trim() + \"|\" + ($json[\"Subject\"] || \"\").trim() + \"|\" + ($json[\"Message\"] || \"\").trim() }}","options":{"scope":"node","historySize":10000}},"notes":"Stops the same message from being handled twice."},{"id":"fd1248a4-5782-4232-ba1a-1bf78545a203","name":"Edit Fields","type":"n8n-nodes-base.set","typeVersion":3.5,"position":[496,224],"parameters":{"mode":"manual","assignments":{"assignments":[{"id":"f1","name":"name","value":"={{ $json[\"Full Name\"].trim() }}","type":"string"},{"id":"f2","name":"email","value":"={{ $json[\"Email Address\"].toLowerCase().trim() }}","type":"string"},{"id":"f3","name":"subject","value":"={{ $json[\"Subject\"].trim() }}","type":"string"},{"id":"f4","name":"message","value":"={{ $json[\"Message\"].trim() }}","type":"string"},{"id":"f5","name":"submission_date","value":"={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}","type":"string"}]},"includeOtherFields":false},"notes":"Cleans up the text and adds the date and time."},{"id":"2ebe670c-6b6d-44cf-9d87-b1f819f426de","name":"Append row in sheet","type":"n8n-nodes-base.googleSheets","typeVersion":4.7,"position":[800,128],"parameters":{"resource":"sheet","operation":"append","authentication":"oAuth2","documentId":{"__rl":true,"mode":"id","value":"YOUR_GOOGLE_SHEET_ID"},"sheetName":{"__rl":true,"mode":"name","value":"Sheet1"},"columns":{"mappingMode":"defineBelow","value":{"Name":"={{ $json.name }}","Email":"={{ $json.email }}","Subject":"={{ $json.subject }}","Message":"={{ $json.message }}","Submission Date":"={{ $json.submission_date }}"},"schema":[{"id":"Name","displayName":"Name","required":false,"defaultMatch":false,"display":true,"type":"string","canBeUsedToMatch":true},{"id":"Email","displayName":"Email","required":false,"defaultMatch":false,"display":true,"type":"string","canBeUsedToMatch":true},{"id":"Subject","displayName":"Subject","required":false,"defaultMatch":false,"display":true,"type":"string","canBeUsedToMatch":true},{"id":"Message","displayName":"Message","required":false,"defaultMatch":false,"display":true,"type":"string","canBeUsedToMatch":true},{"id":"Submission Date","displayName":"Submission Date","required":false,"defaultMatch":false,"display":true,"type":"string","canBeUsedToMatch":true}]},"options":{}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":2000,"onError":"continueRegularOutput","notes":"Saves the message as a new row in Google Sheets. Tries up to three times."},{"id":"7dceaba9-0352-4251-9e09-4ab2493bf747","name":"Welcome Email Agent","type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3.1,"position":[1024,128],"parameters":{"promptType":"define","text":"=Draft a personalized welcome email for this person who just contacted us.\n\nName: {{ $(\"Edit Fields\").item.json.name }}\nSubject: {{ $(\"Edit Fields\").item.json.subject }}\nMessage: {{ $(\"Edit Fields\").item.json.message }}","options":{"systemMessage":"You are a friendly, professional customer success writer. Draft a short, warm welcome email that greets the person by first name, thanks them for reaching out, briefly acknowledges the topic of their message, and lets them know a detailed reply follows. Keep it under 150 words. Return only the email body text, no subject line."}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":3000,"notes":"Drafts a short, personal welcome email."},{"id":"5e8e16be-8f39-4873-90a2-79490bbfed47","name":"OpenAI Chat Model","type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.3,"position":[1104,352],"parameters":{"model":{"__rl":true,"mode":"list","value":"gpt-5.4-mini","cachedResultName":"gpt-5.4-mini"},"options":{}},"notes":"The OpenAI model behind the welcome agent."},{"id":"699ce464-1098-4c7e-9c74-9c2f6683bdda","name":"Welcome Email","type":"@n8n/n8n-nodes-langchain.openAi","typeVersion":2.3,"position":[1376,128],"parameters":{"resource":"text","operation":"response","modelId":{"__rl":true,"mode":"list","value":"gpt-5.4-mini","cachedResultName":"gpt-5.4-mini"},"responses":{"values":[{"type":"text","role":"system","content":"You format email drafts into final, polished HTML email bodies. Use simple inline-safe HTML (\u003cp>, \u003cbr>, \u003cstrong>). Keep the meaning and tone of the draft. End with the sign-off \"Best regards,\u003cbr>The Team\". Return only the HTML body, no markdown fences, no subject line."},{"type":"text","role":"user","content":"=Recipient name: {{ $(\"Edit Fields\").item.json.name }}\n\nDraft:\n{{ $json.output }}"}]},"simplify":true,"options":{"maxTokens":1500}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":3000,"notes":"Turns the draft into a tidy HTML email."},{"id":"7a60fd39-de5b-482f-9f8b-4328b6b0e18c","name":"Send a message","type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[1728,128],"parameters":{"resource":"message","operation":"send","sendTo":"={{ $(\"Edit Fields\").item.json.email }}","subject":"=Welcome, {{ $(\"Edit Fields\").item.json.name.split(\" \")[0] }}! We received your message","emailType":"html","message":"={{ $json.output[0].content[0].text }}","options":{"appendAttribution":false}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":2000,"onError":"continueErrorOutput","notes":"Sends the welcome email through Gmail."},{"id":"6aeedb7c-cd13-430e-a891-a851889a8512","name":"Alert Admin on Failure","type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[1280,96],"parameters":{"resource":"message","operation":"send","sendTo":"you@example.com","subject":"Form automation: email delivery failed","emailType":"text","message":"=An email could not be sent after 3 attempts.\n\nSubmitter: {{ $(\"Edit Fields\").item.json.name }} \u003c{{ $(\"Edit Fields\").item.json.email }}>\nSubject: {{ $(\"Edit Fields\").item.json.subject }}\nError: {{ $json.error ? JSON.stringify($json.error) : \"Unknown error\" }}\nExecution: {{ $execution.id }}","options":{"appendAttribution":false}},"notes":"If an email still fails after three tries, tells the owner."},{"id":"f83d80da-ca26-4cac-83b5-d770d7db7c4e","name":"Message Analysis Agent","type":"@n8n/n8n-nodes-langchain.agent","typeVersion":3.1,"position":[800,320],"parameters":{"promptType":"define","text":"=Analyze this contact form submission.\n\nName: {{ $(\"Edit Fields\").item.json.name }}\nSubject: {{ $(\"Edit Fields\").item.json.subject }}\nMessage: {{ $(\"Edit Fields\").item.json.message }}","options":{"systemMessage":"You are a support analyst. Read the submission and produce a concise analysis with these sections: Intent (what the person wants), Key questions or requests (bullet list), Sentiment and urgency, and Recommended response points (what a helpful reply should cover). Be factual and do not invent company policies, prices, or commitments."}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":3000,"notes":"Reads the message and works out intent, urgency and what the reply should cover."},{"id":"9c01969f-f1b2-40c2-8ad9-ff04268b00f8","name":"OpenAI Chat Model1","type":"@n8n/n8n-nodes-langchain.lmChatOpenAi","typeVersion":1.3,"position":[880,544],"parameters":{"model":{"__rl":true,"mode":"list","value":"gpt-5.4-mini","cachedResultName":"gpt-5.4-mini"},"options":{}},"notes":"The OpenAI model behind the analysis agent."},{"id":"e0820817-3d0e-47ef-8a28-a8b90f8e3808","name":"Message a model","type":"@n8n/n8n-nodes-langchain.openAi","typeVersion":2.3,"position":[1152,320],"parameters":{"resource":"text","operation":"response","modelId":{"__rl":true,"mode":"list","value":"gpt-5.4-mini","cachedResultName":"gpt-5.4-mini"},"responses":{"values":[{"type":"text","role":"system","content":"You write helpful, relevant, professional email replies to customer messages. Address the person by first name, answer their questions as well as possible using the analysis provided, and if something needs a human follow-up, say the team will follow up. Never invent prices, policies, or commitments. Format the reply as a simple HTML email body (\u003cp>, \u003cul>, \u003cli>, \u003cbr>, \u003cstrong>) and end with \"Best regards,\u003cbr>The Team\". Return only the HTML body, no markdown fences, no subject line."},{"type":"text","role":"user","content":"=Name: {{ $(\"Edit Fields\").item.json.name }}\nSubject: {{ $(\"Edit Fields\").item.json.subject }}\nOriginal message: {{ $(\"Edit Fields\").item.json.message }}\n\nAnalysis:\n{{ $json.output }}"}]},"simplify":true,"options":{"maxTokens":2000}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":3000,"notes":"Writes a full reply from that analysis, without inventing prices or promises."},{"id":"fc3c9364-8363-4f63-a837-723a6b2c6d58","name":"Send a message1","type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[1504,320],"parameters":{"resource":"message","operation":"send","sendTo":"={{ $(\"Edit Fields\").item.json.email }}","subject":"=Re: {{ $(\"Edit Fields\").item.json.subject }}","emailType":"html","message":"={{ $json.output[0].content[0].text }}","options":{"appendAttribution":false}},"retryOnFail":true,"maxTries":3,"waitBetweenTries":2000,"onError":"continueErrorOutput","notes":"Sends the detailed reply through Gmail."}],"connections":{"On Form Submission":{"main":[[{"node":"Prevent Duplicate Submissions","type":"main","index":0}]]},"Prevent Duplicate Submissions":{"main":[[{"node":"Edit Fields","type":"main","index":0}]]},"Edit Fields":{"main":[[{"node":"Append row in sheet","type":"main","index":0},{"node":"Message Analysis Agent","type":"main","index":0}]]},"Append row in sheet":{"main":[[{"node":"Welcome Email Agent","type":"main","index":0}]]},"Welcome Email Agent":{"main":[[{"node":"Welcome Email","type":"main","index":0}]]},"OpenAI Chat Model":{"ai_languageModel":[[{"node":"Welcome Email Agent","type":"ai_languageModel","index":0}]]},"Welcome Email":{"main":[[{"node":"Send a message","type":"main","index":0}]]},"Send a message":{"main":[[],[{"node":"Alert Admin on Failure","type":"main","index":0}]]},"Message Analysis Agent":{"main":[[{"node":"Message a model","type":"main","index":0}]]},"OpenAI Chat Model1":{"ai_languageModel":[[{"node":"Message Analysis Agent","type":"ai_languageModel","index":0}]]},"Message a model":{"main":[[{"node":"Send a message1","type":"main","index":0}]]},"Send a message1":{"main":[[],[{"node":"Alert Admin on Failure","type":"main","index":0}]]}},"pinData":{},"active":false,"settings":{"executionOrder":"v1"}},
+"payment":{"name":"Order and payment emails","nodes":[{"parameters":{"pollTimes":{"item":[{"mode":"everyMinute"}]},"documentId":{"__rl":true,"mode":"id","value":"YOUR_GOOGLE_SHEET_ID"},"sheetName":{"__rl":true,"mode":"name","value":"Sheet1"},"event":"rowAdded","options":{}},"type":"n8n-nodes-base.googleSheetsTrigger","typeVersion":1,"position":[-256,-16],"id":"c8cde9b5-8ab8-4b9a-a0f2-b642b48acb6a","name":"Google Sheets Trigger","notes":"Checks a Google Sheet every minute for a new order."},{"parameters":{"rules":{"values":[{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":3},"conditions":[{"leftValue":"={{ $json.Payment }}","rightValue":"Card","operator":{"type":"string","operation":"equals"},"id":"39f746b8-c9f0-4e08-9063-eaa65aea9279"}],"combinator":"and"},"renameOutput":true,"outputKey":"Card"},{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":3},"conditions":[{"id":"ed90d69c-bd2d-4d26-a3fc-a9d08cb0afc5","leftValue":"={{ $json.Payment }}","rightValue":"COD","operator":{"type":"string","operation":"equals"}}],"combinator":"and"},"renameOutput":true,"outputKey":"COD"},{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":3},"conditions":[{"id":"277ba7cd-3293-41cb-912a-06f127b3cf0d","leftValue":"={{ $json.Payment }}","rightValue":"Wallet","operator":{"type":"string","operation":"equals"}}],"combinator":"and"},"renameOutput":true,"outputKey":"Wallet"}]},"options":{}},"type":"n8n-nodes-base.switch","typeVersion":3.4,"position":[-48,-16],"id":"daceff6b-12c7-4d5f-8173-98d2327aa1ed","name":"Switch","notes":"Sorts the order by payment type: card, cash on delivery or wallet."},{"parameters":{"sendTo":"={{ $('Google Sheets Trigger').item.json.Email }}","subject":"=Payment Info:  {{ $('Google Sheets Trigger').item.json.Payment }}","emailType":"text","message":"=Hi {{ $('Google Sheets Trigger').item.json.Name }},\n\nYour card payment has been recorded.","options":{}},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[160,-128],"id":"20661247-6c81-44d9-ab3b-e08e71b7678c","name":"Send a message","notes":"Emails the customer about a card payment."},{"parameters":{"sendTo":"={{ $('Google Sheets Trigger').item.json.Email }}","subject":"=Payment Info :  {{ $('Google Sheets Trigger').item.json.Payment }}","message":"=Hi {{ $('Google Sheets Trigger').item.json.Name }},\n\nYou chose cash on delivery. Please pay when your order arrives.","options":{},"emailType":"text"},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[160,-16],"id":"ed570d49-ffa6-41fa-9e11-c98df98c0db5","name":"Send a message1","notes":"Emails the customer about cash on delivery."},{"parameters":{"sendTo":"={{ $('Google Sheets Trigger').item.json.Email }}","subject":"=Payment Info :  {{ $('Google Sheets Trigger').item.json.Payment }}","emailType":"text","message":"=Hi {{ $('Google Sheets Trigger').item.json.Name }},\n\nYour wallet payment has been recorded.","options":{}},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[160,128],"id":"f353d6bd-c943-4251-a6a1-3cc558506adb","name":"Send a message2","notes":"Emails the customer about a wallet payment."},{"parameters":{"numberInputs":3},"type":"n8n-nodes-base.merge","typeVersion":3.2,"position":[464,-16],"id":"ad2141ef-baa1-462e-a9b1-a7de56a51a46","name":"Merge","notes":"Brings the three routes back together."},{"parameters":{"sendTo":"={{ $('Google Sheets Trigger').item.json.Email }}","subject":"=Order {{ $('Google Sheets Trigger').item.json['Order id'] }} confirmed","emailType":"text","message":"=Hi {{ $('Google Sheets Trigger').item.json.Name }},\n\nYour order is confirmed.","options":{}},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[352,96],"id":"0e28112f-154f-488b-978a-b7a916d8f0e5","name":"Send a message3","notes":"Sends the order confirmation with the customer's name."}],"connections":{"Google Sheets Trigger":{"main":[[{"node":"Switch","type":"main","index":0}]]},"Switch":{"main":[[{"node":"Send a message","type":"main","index":0}],[{"node":"Send a message1","type":"main","index":0}],[{"node":"Send a message2","type":"main","index":0}]]},"Send a message":{"main":[[{"node":"Merge","type":"main","index":0}]]},"Send a message1":{"main":[[{"node":"Merge","type":"main","index":1}]]},"Send a message2":{"main":[[{"node":"Merge","type":"main","index":2}]]},"Merge":{"main":[[{"node":"Send a message3","type":"main","index":0}]]}},"pinData":{},"active":false,"settings":{"executionOrder":"v1"}},
+"priority":{"name":"Urgent task alerts","nodes":[{"parameters":{"pollTimes":{"item":[{"mode":"everyMinute"}]},"documentId":{"__rl":true,"mode":"id","value":"YOUR_GOOGLE_SHEET_ID"},"sheetName":{"__rl":true,"mode":"name","value":"Sheet1"},"event":"rowAdded","options":{}},"type":"n8n-nodes-base.googleSheetsTrigger","typeVersion":1,"position":[0,0],"id":"2aa0f9ee-c9b6-4e6c-b5af-441e865ef528","name":"Google Sheets Trigger","notes":"Checks a Google Sheet every minute for a new task."},{"parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":3},"conditions":[{"id":"1fba011e-ee65-4ef1-8699-9cb5408c17f1","leftValue":"={{ ($json.priority || '').toString().trim().toLowerCase() }}","rightValue":"high","operator":{"type":"string","operation":"equals"}}],"combinator":"and"},"options":{}},"type":"n8n-nodes-base.if","typeVersion":2.3,"position":[208,0],"id":"0733884b-f655-4a84-bc3c-c76aa0da6c67","name":"If","notes":"Lets only high-priority tasks through."},{"parameters":{"sendTo":"={{ $('Google Sheets Trigger').item.json.Email }}","subject":"Urgent task","emailType":"text","message":"=Hi {{ $('Google Sheets Trigger').item.json.Name }},\n\nYour task \"{{ $('Google Sheets Trigger').item.json.Task }}\" is urgent. The deadline is today.","options":{}},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[416,-96],"id":"b51439bd-3e63-4b01-8825-7998cb8a9da4","name":"Send a message","notes":"Emails the person responsible that the task is due today."}],"connections":{"Google Sheets Trigger":{"main":[[{"node":"If","type":"main","index":0}]]},"If":{"main":[[{"node":"Send a message","type":"main","index":0}]]}},"pinData":{},"active":false,"settings":{"executionOrder":"v1"}},
+"email":{"name":"One-click service email","nodes":[{"parameters":{},"type":"n8n-nodes-base.manualTrigger","typeVersion":1,"position":[0,0],"id":"6bf9e908-b3a6-4d74-a2af-87aa7d4eadaa","name":"When clicking ‘Execute workflow’","notes":"Starts the workflow with one click."},{"parameters":{"sendTo":"you@example.com","subject":"AI automation services","emailType":"text","message":"We build AI automation workflows, AI voice agents and video automation, including calling agents on Vapi and Retell.","options":{}},"type":"n8n-nodes-base.gmail","typeVersion":2.2,"position":[224,0],"id":"49838fce-1160-4903-b346-0cc5bfa82925","name":"Send a message","notes":"Sends a prepared email about automation services through Gmail."}],"connections":{"When clicking ‘Execute workflow’":{"main":[[{"node":"Send a message","type":"main","index":0}]]}},"pinData":{},"active":false,"settings":{"executionOrder":"v1"}}
+}</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],root=document.documentElement;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const EMAIL='hafizmohsin098@gmail.com';
+$('#yr').textContent=new Date().getFullYear();
+
+/* Light and dark mode: the new colours open as a circle from the button */
+$('#mode').onclick=e=>{
+  const set=()=>{root.dataset.mode=root.dataset.mode==='dark'?'light':'dark';try{localStorage.setItem('mode',root.dataset.mode)}catch(_){}dispatchEvent(new Event('modechange'))};
+  if(!document.startViewTransition||calm.matches)return set();
+  const b=e.currentTarget.getBoundingClientRect(),x=b.x+22,y=b.y+22,r=Math.hypot(Math.max(x,innerWidth-x),innerHeight);
+  document.startViewTransition(set).ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:650,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+};
+
+/* Phone menu and current section */
+const nav=$('#nav'),menu=$('#menu'),shut=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded',false)};
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('now',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+$$('main section').forEach(s=>spy.observe(s));
+
+/* Name: each letter drops in once */
+{const h=$('.hero h1'),t=h.textContent;let d=0;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i style="--d:${d++}">${c}</i>`).join('')}</span>`).join(' ')}
+/* Card borders light up around the mouse */
+addEventListener('pointermove',e=>{const g=e.target.closest?.('.glow');if(!g)return;const b=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-b.x+'px');g.style.setProperty('--my',e.clientY-b.y+'px')},{passive:true});
+
+/* Living background: soft light that changes colour with each section */
+{
+const MOOD={home:['#ff4f9a','#ff8a3d','#2f7dff'],services:['#ff7a3d','#ff3d7f','#ffb54d'],workflows:['#17b8ff','#3d5bff','#22d3b6'],voice:['#ff3d9a','#5a4dff','#22c3ff'],projects:['#12b886','#1f9dff','#ffb54d'],skills:['#3d6bff','#ff6a5e','#22c3ff'],about:['#ff8a3d','#ff4f9a','#5a4dff'],contact:['#22c3ff','#ff4f9a','#ff8a3d']};
+const cv=$('#sky'),g=cv.getContext('webgl',{alpha:false,antialias:false});
+if(!g)cv.hidden=true;else{
+const sh=(t,c)=>{const o=g.createShader(t);g.shaderSource(o,c);g.compileShader(o);return o},P=g.createProgram();
+g.attachShader(P,sh(g.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+g.attachShader(P,sh(g.FRAGMENT_SHADER,`precision highp float;uniform vec2 r,m;uniform float t,l;uniform vec3 a,b,c;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float f(vec2 p){return n(p)*.6+n(p*2.1+7.)*.28+n(p*4.3+3.)*.12;}
+void main(){vec2 u=gl_FragCoord.xy/r;vec2 p=(gl_FragCoord.xy-.5*r)/r.y;p+=(m-.5)*.12;
+vec2 w=vec2(f(p*1.4+t*.06),f(p*1.4+vec2(5.2,1.3)-t*.05));float k=f(p*1.1+w*1.9+t*.04),q=f(p*1.7-w*1.4-t*.03+9.);
+float s1=smoothstep(.42,.78,k),s2=smoothstep(.45,.8,q),s3=smoothstep(.5,.85,f(p*1.2+w+3.+t*.05));
+vec3 g=a*s1+b*s2*.8+c*s3*.9;float v=.55+.45*smoothstep(0.,1.,u.y);
+vec3 dark=vec3(.043,.031,.125)+g*.40*v;vec3 light=mix(vec3(.984,.98,1.),vec3(1.)-(vec3(1.)-a)*.30,s1*.8);light=mix(light,vec3(1.)-(vec3(1.)-b)*.26,s2*.6);light=mix(light,vec3(1.)-(vec3(1.)-c)*.26,s3*.6);
+gl_FragColor=vec4(mix(dark,light,l)+(h(gl_FragCoord.xy)-.5)*.012,1.);}`));
+g.linkProgram(P);
+if(!g.getProgramParameter(P,g.LINK_STATUS))cv.hidden=true;else{
+g.useProgram(P);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.bindAttribLocation(P,0,'p');g.vertexAttribPointer(g.getAttribLocation(P,'p'),2,g.FLOAT,false,0,0);
+const U=k=>g.getUniformLocation(P,k),rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255),u={r:U('r'),m:U('m'),t:U('t'),l:U('l'),a:U('a'),b:U('b'),c:U('c')};
+let want=MOOD.home.map(rgb),now=want.map(x=>[...x]),mx=.5,my=.5,tx=.5,ty=.5,L=root.dataset.mode==='light'?1:0,last=0,T=20;
+const size=()=>{cv.width=Math.max(60,innerWidth/4|0);cv.height=Math.max(60,innerHeight/4|0);g.viewport(0,0,cv.width,cv.height)};
+const draw=snap=>{const e=snap?1:.05,goal=root.dataset.mode==='light'?1:0;now.forEach((x,i)=>x.forEach((_,j)=>x[j]+=(want[i][j]-x[j])*e));L=goal;mx+=(tx-mx)*e;my+=(ty-my)*e;
+  g.uniform2f(u.r,cv.width,cv.height);g.uniform2f(u.m,mx,my);g.uniform1f(u.t,T);g.uniform1f(u.l,L);g.uniform3fv(u.a,now[0]);g.uniform3fv(u.b,now[1]);g.uniform3fv(u.c,now[2]);g.drawArrays(g.TRIANGLES,0,3)};
+size();draw(true);addEventListener('resize',()=>{size();draw(true)});addEventListener('modechange',()=>draw(true));
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth;ty=1-e.clientY/innerHeight},{passive:true});
+const mood=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&MOOD[e.target.id]){want=MOOD[e.target.id].map(rgb);if(calm.matches)draw(true)}}),{rootMargin:'-45% 0px -50%'});$$('main section').forEach(x=>mood.observe(x));
+const loop=n=>{requestAnimationFrame(loop);if(n-last<33)return;T+=Math.min(.1,(n-last)/1000)*2.200;last=n;draw(false)};if(!calm.matches)requestAnimationFrame(loop);
+}}}
+
+/* Skills: edit this list to add a skill */
+const LAYERS=[
+ {t:'AI and automation',s:['AI Agents','Voice Agents','n8n'],p:'Workflows that take a request, decide what to do and carry it out.'},
+ {t:'Web',s:['JavaScript','HTML','CSS'],p:'Pages and interfaces that people use in a browser.'},
+ {t:'Systems',s:['Networking','C','C++'],p:'How computers connect, and how programs work underneath.'}];
+let n=0;
+$('#pile').innerHTML=LAYERS.map((l,i)=>`<div class="lay l${2-i}" style="--i:${2-i}">${l.s.map(x=>`<b style="--n:${n++}">${x}</b>`).join('')}</div>`).reverse().join('');
+$('#pick').innerHTML=LAYERS.map(l=>`<button aria-pressed="false"><h3>${l.t}</h3><strong>${l.s.join(', ')}</strong><p>${l.p}</p></button>`).join('');
+const pile=$('#pile'),picks=$$('#pick button'),lays=$$('.lay').reverse();
+const lift=k=>{pile.classList.toggle('sel',k>=0);lays.forEach((l,i)=>l.classList.toggle('up',i===k))};
+let held=-1;
+picks.forEach((b,i)=>{b.onclick=()=>{held=held===i?-1:i;picks.forEach((x,j)=>x.setAttribute('aria-pressed',j===held));lift(held)};
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')lift(i)};b.onpointerleave=()=>lift(held)});
+const opener=new IntersectionObserver(es=>pile.classList.toggle('open',es.at(-1).isIntersecting),{threshold:.35});opener.observe($('.iso'));
+
+/* Project cards: tilt towards the mouse */
+$('#wave').innerHTML=Array.from({length:23},(_,i)=>{const h=26+150*Math.abs(Math.sin(i*.9)*Math.cos(i*.31))*(1-Math.abs(i-11)/15);return `<rect x="${42+i*17.5}" y="${135-h/2}" width="10" height="${h}" rx="5" style="animation-delay:${-(i*37%100)/50}s"/>`}).join('');
+if(matchMedia('(hover:hover)').matches&&!calm.matches)$$('.card').forEach(c=>{
+  c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.x)/r.width-.5,y=(e.clientY-r.y)/r.height-.5;for(const[k,v]of[['--ry',x*9+'deg'],['--rx',-y*7+'deg'],['--px',-x*14+'px'],['--py',-y*14+'px']])c.style.setProperty(k,v)};
+  c.onpointerleave=()=>['--rx','--ry','--px','--py'].forEach(k=>c.style.removeProperty(k))});
+$$('[data-ask]').forEach(b=>b.onclick=()=>{const t=$('#topic');t.value=b.dataset.ask;t.dispatchEvent(new Event('input',{bubbles:true}));$('#contact').scrollIntoView();$('#who').focus({preventScroll:true})});
+
+/* Contact: a static site has no mail server, so the visitor's own email app sends it */
+const note=t=>$('#note').textContent=t;
+const copy=async(text,ok)=>{try{await navigator.clipboard.writeText(text);note(ok)}catch(_){
+  const a=document.createElement('textarea');a.value=text;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();const done=document.execCommand('copy');a.remove();note(done?ok:'Copying is blocked here. Select the text and copy it yourself.')}};
+const letter=()=>{const bad=['#who','#msg'].filter(i=>{const f=$(i),e=!f.value.trim();f.setAttribute('aria-invalid',e);return e});
+  if(bad.length){$(bad[0]).focus();note(bad.length>1?'Add your name and a message first.':bad[0]==='#who'?'Add your name first.':'Write a message first.');return}
+  return{s:$('#topic').value+' (from '+$('#who').value.trim()+')',b:$('#msg').value.trim()+'\n\n'+$('#who').value.trim()}};
+$('#form').onsubmit=e=>{e.preventDefault();const l=letter();if(!l)return;
+  const a=document.createElement('a');a.href=`mailto:${EMAIL}?subject=${encodeURIComponent(l.s)}&body=${encodeURIComponent(l.b)}`;a.click();
+  note('Press send in your email app to finish. If nothing opened, use Copy message.')};
+$('#copymsg').onclick=()=>{const l=letter();if(l)copy(`To: ${EMAIL}\nSubject: ${l.s}\n\n${l.b}`,'Message copied. Paste it into an email.')};
+$('#copymail').onclick=()=>copy(EMAIL,'Email address copied.');
+}
+
+/* ================= n8n workflow viewer =================
+   Each step: [name, x, y, icon, what it does, outputs]. Each line: [from, to, output, 0 main / 1 model / 2 tool].
+   Never paste API keys, sheet IDs or phone numbers here: everyone can read this file. */
+{
+const WF=[
+{k:"clinic",t:"AI clinic receptionist",s:"Four flows that work behind a phone agent. A caller can ask for a free time, book it or cancel it, and gets a reminder call before the visit.",w:"n8n, Vapi AI, OpenAI, Google Calendar",
+ n:[
+  ["Check availability", -864, 112, "hook", "Receives the voice agent's request to check a time."],
+  ["Booking appointment", -832, -272, "hook", "Receives the voice agent's request to book a time."],
+  ["AI Agent", -592, 112, "agent", "Checks the requested time and, if it is taken, offers the three nearest free ones."],
+  ["OpenAI Chat Model", -592, 304, "model", "The OpenAI model the availability agent thinks with."],
+  ["Get availability in a calendar in Google Calendar", -448, 320, "cal", "Looks up free and busy times in Google Calendar."],
+  ["Respond to Webhook", -192, 112, "reply", "Sends the answer back to the voice agent, which says it to the caller."],
+  ["AI Agent1", -576, -272, "agent", "Creates the booking and confirms it politely."],
+  ["OpenAI Chat Model1", -576, -80, "model", "The OpenAI model the booking agent thinks with."],
+  ["Create an event in Google Calendar", -432, -64, "cal", "Adds the appointment to Google Calendar with the caller's name and number."],
+  ["Respond to Webhook1", -224, -272, "reply", "Sends the booking confirmation back to the voice agent."],
+  ["Schedule Trigger", 32, -272, "clock", "Starts the reminder flow on a schedule."],
+  ["Get many events", 192, -272, "cal", "Finds appointments in the next 24 hours."],
+  ["Code in JavaScript", 368, -272, "code", "Picks out the patient's name and number from the event."],
+  ["HTTP Request", 544, -272, "call", "Asks Vapi AI to place the reminder call."],
+  ["Webhook", 112, 32, "hook", "Receives a request to cancel an appointment."],
+  ["AI Agent2", 320, 32, "agent", "Uses the patient's details to find and cancel the right appointment."],
+  ["OpenAI Chat Model2", 320, 240, "model", "The OpenAI model the cancellation agent thinks with."],
+  ["Respond to Webhook2", 672, 32, "reply", "Sends the cancellation reply."],
+  ["Get many events in Google Calendar", 480, 240, "cal", "Lists calendar events so the agent can find the right one."],
+  ["Delete an event in Google Calendar", 640, 256, "cal", "Removes the cancelled event from Google Calendar."]],
+ e:[[0, 2, 0, 0], [3, 2, 0, 1], [4, 2, 0, 2], [2, 5, 0, 0], [1, 6, 0, 0], [7, 6, 0, 1], [8, 6, 0, 2], [6, 9, 0, 0], [10, 11, 0, 0], [11, 12, 0, 0], [12, 13, 0, 0], [14, 15, 0, 0], [16, 15, 0, 1], [15, 17, 0, 0], [18, 15, 0, 2], [19, 15, 0, 2]]},
+{k:"form",t:"AI form and email replies",s:"Someone fills in a contact form. The workflow saves the message, sends a personal welcome, then writes and sends a full reply.",w:"n8n, OpenAI, Google Sheets, Gmail",
+ n:[
+  ["On Form Submission", 0, 270, "form", "A contact form with name, email, subject and message. Bots are ignored."],
+  ["Prevent Duplicate Submissions", 230, 270, "dup", "Stops the same message from being handled twice."],
+  ["Edit Fields", 460, 270, "edit", "Cleans up the text and adds the date and time."],
+  ["Append row in sheet", 720, 60, "sheet", "Saves the message as a new row in Google Sheets. Tries up to three times."],
+  ["Welcome Email Agent", 960, 60, "agent", "Drafts a short, personal welcome email."],
+  ["OpenAI Chat Model", 980, 270, "model", "The OpenAI model behind the welcome agent."],
+  ["Welcome Email", 1330, 60, "model", "Turns the draft into a tidy HTML email."],
+  ["Send a message", 1580, 60, "mail", "Sends the welcome email through Gmail.", ["sent", "failed"]],
+  ["Alert Admin on Failure", 1860, 270, "mail", "If an email still fails after three tries, tells the owner."],
+  ["Message Analysis Agent", 720, 480, "agent", "Reads the message and works out intent, urgency and what the reply should cover."],
+  ["OpenAI Chat Model1", 740, 690, "model", "The OpenAI model behind the analysis agent."],
+  ["Message a model", 1130, 480, "model", "Writes a full reply from that analysis, without inventing prices or promises."],
+  ["Send a message1", 1580, 480, "mail", "Sends the detailed reply through Gmail.", ["sent", "failed"]]],
+ e:[[0, 1, 0, 0], [1, 2, 0, 0], [2, 3, 0, 0], [2, 9, 0, 0], [3, 4, 0, 0], [4, 6, 0, 0], [5, 4, 0, 1], [6, 7, 0, 0], [7, 8, 1, 0], [9, 11, 0, 0], [10, 9, 0, 1], [11, 12, 0, 0], [12, 8, 1, 0]]},
+{k:"payment",t:"Order and payment emails",s:"A new order in a Google Sheet is sorted by how the customer pays, and the right emails go out.",w:"n8n, Google Sheets, Gmail",
+ n:[
+  ["Google Sheets Trigger", -300, 0, "sheet", "Checks a Google Sheet every minute for a new order."],
+  ["Switch", -40, 0, "split", "Sorts the order by payment type: card, cash on delivery or wallet.", ["Card", "COD", "Wallet"]],
+  ["Send a message", 250, -175, "mail", "Emails the customer about a card payment."],
+  ["Send a message1", 250, 0, "mail", "Emails the customer about cash on delivery."],
+  ["Send a message2", 250, 175, "mail", "Emails the customer about a wallet payment."],
+  ["Merge", 510, 0, "merge", "Brings the three routes back together."],
+  ["Send a message3", 740, 0, "mail", "Sends the order confirmation with the customer's name."]],
+ e:[[0, 1, 0, 0], [1, 2, 0, 0], [1, 3, 1, 0], [1, 4, 2, 0], [2, 5, 0, 0], [3, 5, 0, 0], [4, 5, 0, 0], [5, 6, 0, 0]]},
+{k:"priority",t:"Urgent task alerts",s:"Watches a task sheet and emails the right person when a high-priority task is added.",w:"n8n, Google Sheets, Gmail",
+ n:[
+  ["Google Sheets Trigger", 0, 0, "sheet", "Checks a Google Sheet every minute for a new task."],
+  ["If", 260, 0, "split", "Lets only high-priority tasks through.", ["true", "false"]],
+  ["Send a message", 540, -50, "mail", "Emails the person responsible that the task is due today."]],
+ e:[[0, 1, 0, 0], [1, 2, 0, 0]]},
+{k:"email",t:"One-click service email",s:"A small starter workflow: click once and a prepared email goes out.",w:"n8n, Gmail",
+ n:[
+  ["When clicking ‘Execute workflow’", 0, 0, "click", "Starts the workflow with one click."],
+  ["Send a message", 290, 0, "mail", "Sends a prepared email about automation services through Gmail."]],
+ e:[[0, 1, 0, 0]]}];
+const IC={hook:'M9 8a4 4 0 1 1 6 3l3 5M12 8l-3.500 6.500M6 13a4 4 0 1 0 4 5h7',agent:'M5 9h14v10H5zM12 9V5M9 13.500v1M15 13.500v1M2.500 13v3M21.500 13v3M11 4h2',model:'M12 3l2 6.500L20 12l-6 2.500L12 21l-2-6.500L4 12l6-2.500z',cal:'M4 6h16v14H4zM4 10.500h16M8 3.500V7M16 3.500V7M8 14h2M14 14h2',reply:'M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2',code:'M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14',call:'M6 3h4l1.500 5-2.500 2a12 12 0 0 0 5 5l2-2.500 5 1.500v4c0 1-1 2-2 2C10 20 4 13 4 5c0-1 1-2 2-2z',form:'M5 3h14v18H5zM8.500 8h7M8.500 12h7M8.500 16h4',dup:'M4 4h11v11H4zM9 18.500V20h11V9h-1.500M7.500 9.500l2 2 3-3.500',edit:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',sheet:'M4 4h16v16H4zM4 9.500h16M4 14.500h16M10 4v16',mail:'M3 6h18v13H3zM3 7l9 7 9-7',split:'M3 12h6M9 12l6-6h5M9 12l6 6h5M17.500 3.500 20 6l-2.500 2.500M17.500 15.500 20 18l-2.500 2.500',merge:'M4 5h4l5 7-5 7H4M13 12h7M17.500 9.500 20 12l-2.500 2.500',click:'M6 4l12 7-5 1.500L10.500 18z'};
+const $=i=>document.getElementById(i),esc=t=>t.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),pan=$('pan'),tabs=$('tabs'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,pick=0,z=1,vw=1,vh=1;
+const wrap=t=>t.split(' ').reduce((a,w)=>{const l=a.at(-1);if(l&&(l+' '+w).length<=17)a[a.length-1]=l+' '+w;else a.push(w);return a},[]);
+const size=()=>{const s=pan.firstElementChild;s.setAttribute('width',vw*z);s.setAttribute('height',vh*z)};
+const fit=()=>{z=Math.min(1.100,pan.clientWidth/vw);size()};
+const tell=i=>{pick=i;const n=WF[cur].n[i];$('nt').textContent=n[0];$('np').textContent=n[4];pan.querySelectorAll('.nd').forEach((g,j)=>g.classList.toggle('on',i===j))};
+const FILES=JSON.parse($('wfjson').textContent),hint='To use it, copy the JSON and paste it onto an empty n8n canvas.';
+const code=()=>JSON.stringify(FILES[WF[cur].k],null,2);
+$('jshow').onclick=()=>{const h=$('json').hidden=!$('json').hidden;$('jshow').textContent=h?'Show JSON':'Hide JSON';$('jshow').setAttribute('aria-expanded',!h)};
+$('jcopy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(code())}catch(_){const a=document.createElement('textarea');a.value=code();a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  $('jn').textContent=ok?'JSON copied. Paste it onto an empty n8n canvas with Ctrl + V.':'Copying is blocked here. Choose Show JSON, then select and copy the text.'};
+const draw=k=>{cur=k;$('json').textContent=code();$('json').scrollTop=0;$('jn').textContent=hint;const w=WF[k],subs=new Set(w.e.filter(e=>e[3]).map(e=>e[0]));
+  const wide=n=>n[3]==='agent'?224:subs.has(w.n.indexOf(n))?80:96,tall=n=>subs.has(w.n.indexOf(n))?80:96;
+  const x0=Math.min(...w.n.map(n=>n[1]))-60,y0=Math.min(...w.n.map(n=>n[2]))-40;vw=Math.max(...w.n.map(n=>n[1]+wide(n)))+70-x0;vh=Math.max(...w.n.map(n=>n[2]+tall(n)))+85-y0;
+  const outY=(n,i)=>n[2]+(n[5]?96*(i+1)/(n[5].length+1):48);
+  const lines=w.e.map(([a,b,o,t])=>{const A=w.n[a],B=w.n[b];if(t){const x=A[1]+40,y=A[2],X=B[1]+(t===1?40:180),Y=B[2]+96;return `<path class="ln sub" d="M${x} ${y}C${x} ${y-45} ${X} ${Y+45} ${X} ${Y}"/>`}
+    const x=A[1]+wide(A),y=outY(A,o),X=B[1],Y=B[2]+48,c=Math.max(30,(X-x)/2);const pth=`M${x} ${y}C${x+c} ${y} ${X-c} ${Y} ${X-3} ${Y}`;return `<path class="ln" d="${pth}"/>${still?'':`<circle class="run" r="5.500"><animateMotion dur="2.200s" begin="${(a%5)*-.44}s" repeatCount="indefinite" path="${pth}"/></circle>`}<path class="end" d="M${X-11} ${Y-6}L${X-1} ${Y}L${X-11} ${Y+6}z"/>`}).join('');
+  const nodes=w.n.map((n,i)=>{const [t,x,y,ic]=n,W=wide(n),H=tall(n),ag=ic==='agent',sub=subs.has(i),L=wrap(t);
+    return `<g class="nd k-${ic}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(t)}"><rect class="box" x="${x}" y="${y}" width="${W}" height="${H}" rx="${sub?40:14}"/><g transform="translate(${ag?x+16:x+W/2-20} ${y+H/2-20}) scale(1.667)"><path class="ic" d="${IC[ic]}"/></g>`+
+    (ag?L.map((l,j)=>`<text x="${x+68}" y="${y+H/2+5+(j-(L.length-1)/2)*18}">${esc(l)}</text>`).join(''):L.map((l,j)=>`<text x="${x+W/2}" y="${y+H+20+j*18}" text-anchor="middle">${esc(l)}</text>`).join(''))+
+    (n[5]||[]).map((o,j)=>`<text class="port" x="${x+W+7}" y="${outY(n,j)-6}">${o}</text>`).join('')+'</g>'}).join('');
+  pan.innerHTML=`<svg viewBox="${x0} ${y0} ${vw} ${vh}">${lines}${nodes}</svg>`;
+  $('wt').textContent=w.t;$('ws').textContent=w.s;$('ww').textContent=w.w;[...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1});
+  fit();if(z<.85){z=.9;size()}pan.scrollTo(0,0);tell(0)};
+tabs.innerHTML=WF.map(w=>`<button role="tab" aria-controls="view">${w.t}</button>`).join('');
+[...tabs.children].forEach((b,i)=>b.onclick=()=>draw(i));
+tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const i=(cur+d+WF.length)%WF.length;draw(i);tabs.children[i].focus()}};
+const zoom=f=>{const m=(pan.scrollLeft+pan.clientWidth/2)/z;z=Math.max(.2,Math.min(1.800,z*f));size();pan.scrollLeft=m*z-pan.clientWidth/2};
+$('zin').onclick=()=>zoom(1.250);$('zout').onclick=()=>zoom(.8);$('zfit').onclick=fit;
+let g=null,moved=false;
+pan.onpointerdown=e=>{moved=false;if(e.pointerType==='mouse')g=[e.clientX,e.clientY,pan.scrollLeft,pan.scrollTop]};
+addEventListener('pointermove',e=>{if(!g)return;const x=e.clientX-g[0],y=e.clientY-g[1];if(Math.abs(x)+Math.abs(y)>5){moved=true;pan.classList.add('drag')}pan.scrollLeft=g[2]-x;pan.scrollTop=g[3]-y});
+addEventListener('pointerup',()=>{g=null;pan.classList.remove('drag')});
+pan.onclick=e=>{const n=e.target.closest('.nd');if(n&&!moved)tell(+n.dataset.i)};
+pan.onkeydown=e=>{const n=e.target.closest('.nd');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tell(+n.dataset.i)}};
+draw(0);
+}
+</script>
+
+<!-- ================= 3D workflow ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),stage=$('#stage'),cv=$('#scene'),cap=$('#cap'),runBtn=$('#run');
+const STEPS=[
+ {t:'Call',c:'A caller asks for an appointment.',p:[-3.3,0,1.300],h:2.35},
+ {t:'AI agent',c:'The AI agent understands the request and decides what to do.',p:[-.6,0,-1],h:3.35},
+ {t:'Calendar',c:'The appointment is added to the calendar.',p:[1.700,0,2.200],h:2.15},
+ {t:'Email',c:'A confirmation email goes out.',p:[3.400,0,-1.500],h:1.85}];
+$('#tags').innerHTML=STEPS.map(s=>`<button aria-pressed="false"><span>${s.t}</span></button>`).join('');
+const tags=[...$('#tags').children];
+let at=-1;const show=i=>{at=i;tags.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));cap.textContent=STEPS[i].c};
+let play=!matchMedia('(prefers-reduced-motion:reduce)').matches,seg=0,t=0,wait=1.5,visible=true,dirty=true;
+const setPlay=v=>{play=v;runBtn.textContent=v?'Pause':'Play';dirty=true};setPlay(play);
+let pops=STEPS.map(()=>0);
+tags.forEach((b,i)=>b.onclick=()=>{setPlay(false);seg=Math.min(i,2);t=i===3?1:0;wait=1.2;pops[i]=1;show(i);dirty=true});
+
+let gl;try{gl=self.THREE&&new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){}
+if(!gl){cv.hidden=true;stage.style.cssText='min-height:0;height:auto;padding-bottom:110px';runBtn.hidden=true;cap.textContent='An example workflow. Choose a step.'}
+else{
+stage.classList.add('live');
+gl.outputEncoding=THREE.sRGBEncoding;gl.toneMapping=THREE.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,80),world=new THREE.Group();scene.add(world);
+
+/* Studio lighting: glowing panels reflected in the glass and metal */
+const room=new THREE.Scene();room.background=new THREE.Color('#1a1050');
+[[0,6,0,7,.3,7,'#ffffff',5],[-7,2,2,.3,5,5,'#4de1ff',5],[7,1,-2,.3,5,4,'#ff8a4d',5],[0,2,8,6,3,.3,'#e0d8ff',1.500]].forEach(([x,y,z,w,h,d,c,k])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)}));m.position.set(x,y,z);room.add(m)});
+scene.environment=new THREE.PMREMGenerator(gl).fromScene(room,.04).texture;
+const sun=new THREE.DirectionalLight('#fff',1.350);sun.position.set(-4,9,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=5;Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;scene.add(sun);
+
+const M=(c,r=.35,m=.1,o={})=>new THREE.MeshStandardMaterial({color:new THREE.Color(c).convertSRGBToLinear(),roughness:r,metalness:m,...o});
+const base=M('#3a2cab',.5,.2,{envMapIntensity:.6}),floor=M('#1b1458',.85,0,{envMapIntensity:.3}),metal=M('#e6e0ff',.18,.95),pale=M('#f6f4ff',.35),aqua=M('#2fc6f5',.25,.3),dark=M('#1a1250',.4,.4),rose=M('#f0185a',.4,0,{envMapIntensity:.35,emissive:new THREE.Color('#ff2f6a').convertSRGBToLinear(),emissiveIntensity:.35}),glass=M('#b9a8ff',.04,.1,{transparent:true,opacity:.2,depthWrite:false}),cable=M('#6a55f0',.4,.3);
+const mesh=(g,m,p,to,rot)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);if(rot)o.rotation.set(...rot);o.castShadow=m!==glass;o.receiveShadow=m!==glass;to.add(o);return o};
+const slab=(w,h,d,r)=>{const s=new THREE.Shape(),x=w/2,y=h/2;s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);
+  return new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSize:.035,bevelThickness:.035,bevelSegments:4,curveSegments:10}).translate(0,0,-d/2)};
+const flat=[-Math.PI/2,0,0];
+mesh(new THREE.CylinderGeometry(5.300,5.300,.22,96),floor,[0,-.42,0],world);
+mesh(new THREE.TorusGeometry(5.300,.035,10,140),aqua,[0,-.31,0],world,flat);
+
+const nodes=STEPS.map((s,i)=>{const g=new THREE.Group();g.position.set(...s.p);world.add(g);const w=i===1?2.200:1.700;mesh(slab(w,w,.2,.32),base,[0,-.14,0],g,flat);const top=new THREE.Group();top.position.y=.02;g.add(top);return top});
+
+/* Microphone */
+{const g=nodes[0],pts=[];for(let i=0;i<=24;i++){const a=-Math.PI/2+Math.PI*i/24;pts.push(new THREE.Vector2(.36*Math.cos(a)+.0001,(a<0?-.28:.28)+.36*Math.sin(a)))}
+ mesh(new THREE.LatheGeometry(pts,40),metal,[0,1.250,0],g);for(let i=0;i<5;i++)mesh(new THREE.TorusGeometry(.362,.018,8,40),dark,[0,1.120+i*.11,0],g,flat);
+ mesh(new THREE.TorusGeometry(.374,.04,10,40),rose,[0,.980,0],g,flat);
+ mesh(new THREE.TorusGeometry(.56,.045,12,40,Math.PI),aqua,[0,1.120,0],g,[0,0,Math.PI]);mesh(new THREE.CylinderGeometry(.045,.045,.5,16),aqua,[0,.33,0],g);mesh(new THREE.CylinderGeometry(.4,.44,.09,40),aqua,[0,.05,0],g)}
+/* AI agent core */
+const core=new THREE.Group();core.position.y=1.550;nodes[1].add(core);
+const gem=mesh(new THREE.IcosahedronGeometry(.56,0),M('#f0185a',.2,.35,{envMapIntensity:.7,flatShading:true,emissive:new THREE.Color('#5a0a26'),emissiveIntensity:.6}),[0,0,0],core);
+mesh(new THREE.SphereGeometry(.92,48,32),glass,[0,0,0],core);
+const rings=[[1.080,.3,0],[1.200,1.350,.5],[1.080,-.95,.9]].map(([r,x,z],i)=>{const g=new THREE.Group();g.rotation.set(x,0,z);core.add(g);mesh(new THREE.TorusGeometry(r,.028,10,90),metal,[0,0,0],g);mesh(new THREE.SphereGeometry(.09,20,14),i?aqua:rose,[r,0,0],g);return g});
+mesh(new THREE.CylinderGeometry(.26,.5,.34,40),dark,[0,.17,0],nodes[1]);
+/* Calendar */
+{const g=new THREE.Group();g.position.set(0,.8,0);g.rotation.set(-.2,-.25,0);nodes[2].add(g);mesh(slab(1.250,1.300,.16,.12),pale,[0,0,0],g);mesh(slab(1.250,.24,.18,.1),rose,[0,.53,.01],g);
+ [-.34,.34].forEach(x=>mesh(new THREE.TorusGeometry(.1,.028,8,24),metal,[x,.68,.02],g,[0,Math.PI/2,0]));
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++)mesh(slab(.15,.15,.05,.03),r===1&&c===2?rose:aqua,[-.4+c*.27,.2-r*.29,.13],g)}
+/* Envelope */
+{const g=new THREE.Group();g.position.set(0,.68,0);g.rotation.set(-.22,-.3,0);nodes[3].add(g);mesh(slab(1.450,.92,.14,.08),pale,[0,0,0],g);
+ const f=new THREE.Shape();f.moveTo(-.7,.44);f.lineTo(.7,.44);f.lineTo(.06,-.06);f.quadraticCurveTo(0,-.1,-.06,-.06);f.closePath();mesh(new THREE.ExtrudeGeometry(f,{depth:.05,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:3}),aqua,[0,.02,.11],g);mesh(new THREE.CylinderGeometry(.13,.13,.06,30),rose,[0,-.04,.2],g,[Math.PI/2,0,0])}
+
+/* Cables and the travelling signal */
+const lines=[[0,1],[1,2],[2,3]].map(([a,b])=>{const A=V(...STEPS[a].p),B=V(...STEPS[b].p),d=B.clone().sub(A).normalize(),s=A.clone().addScaledVector(d,.85),e=B.clone().addScaledVector(d,-.85),m=s.clone().lerp(e,.5);s.y=e.y=-.06;m.y=.42;
+  const c=new THREE.CatmullRomCurve3([s,m,e]);mesh(new THREE.TubeGeometry(c,50,.06,12),cable,[0,0,0],world);return c});
+const sig=mesh(new THREE.SphereGeometry(.15,24,16),M('#fff',.3,0,{emissive:new THREE.Color('#ff3f76'),emissiveIntensity:1.200}),[0,0,0],world);
+const lamp=new THREE.PointLight('#ff4f8b',2.200,3.500);world.add(lamp);
+
+const dust=new Float32Array(900);for(let i=0;i<300;i++){const a=Math.random()*6.283,q=5.500+Math.random()*1.800;dust.set([Math.cos(a)*q,-.3+Math.random()*Math.random()*3.500,Math.sin(a)*q],i*3)}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dust,3));const halo=new THREE.Points(dg,new THREE.PointsMaterial({color:'#ffb54d',size:.075,transparent:true,opacity:.85}));world.add(halo);
+const paint=()=>{const light=document.documentElement.dataset.mode==='light',C=(m,c)=>m.color.set(c).convertSRGBToLinear();
+  C(floor,light?'#ddd8ff':'#1b1458');C(base,light?'#7b6bf2':'#3a2cab');C(cable,'#6a55f0');C(dark,light?'#2a2270':'#1a1250');C(pale,light?'#ffffff':'#f6f4ff');glass.opacity=light?.32:.2;dirty=true};
+paint();addEventListener('modechange',paint);
+
+let W=1,H=1;const fit=()=>{W=stage.clientWidth;H=stage.clientHeight;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(W,H,false);cam.aspect=W/H;
+  const dist=Math.max(H<520?19.5:17.5,21/Math.min(cam.aspect,1.250));cam.position.set(0,dist*.42,dist*.9);cam.lookAt(0,H<520?-.3:.25,0);cam.updateProjectionMatrix();dirty=true};
+const sizer=new ResizeObserver(fit);sizer.observe(stage);fit();
+
+/* Drag to turn, with a little momentum */
+let yaw=-.18,pitch=0,vy=0,drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag)return;vy=(e.clientX-drag[0])*.007;yaw+=vy;pitch=Math.max(-.25,Math.min(.4,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];dirty=true};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+runBtn.onclick=()=>setPlay(!play);
+const watch=new IntersectionObserver(es=>visible=es.at(-1).isIntersecting);watch.observe(stage);
+
+const v=V(0,0,0);let last=0,clock=0;
+const frame=now=>{requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!visible)return;
+  const busy=play||drag||Math.abs(vy)>.0004||pops.some(p=>p>.01);if(!busy&&!dirty)return;dirty=false;
+  if(play){clock+=dt;if(at<0)show(0);
+    if(wait>0)wait-=dt;else{t+=dt*.62;if(t>=1){pops[seg+1]=1;show(seg+1);wait=1.700;if(seg===2){t=1;seg=3}else{seg++;t=0}}
+    }
+    if(seg===3&&wait<.05){seg=0;t=0;wait=1.500;pops[0]=1;show(0)}}
+  if(!drag){yaw+=vy;vy*=.93}
+  const c=lines[Math.min(seg,2)],u=seg===3?1:t*t*(3-2*t);c.getPoint(u,sig.position);sig.position.y+=.12;lamp.position.copy(sig.position);lamp.position.y+=.4;
+  world.rotation.set(pitch,yaw+Math.sin(clock*.35)*.16,0);
+  halo.rotation.y=clock*.12;gem.rotation.set(clock*.5,clock*.7,0);rings.forEach((r,i)=>{r.rotation.z=[0,.5,.9][i]+clock*(i%2?-.8:.6)});core.position.y=1.550+Math.sin(clock*1.400)*.06;
+  pops=pops.map(p=>p*Math.pow(.04,dt));nodes.forEach((g,i)=>{const p=pops[i];g.position.y=.02+Math.sin(p*Math.PI)*.32;g.rotation.y=Math.sin(p*Math.PI)*.35});
+  gl.render(scene,cam);
+  STEPS.forEach((s,i)=>{v.set(s.p[0],s.h,s.p[2]);world.localToWorld(v).project(cam);const b=tags[i],w=b.offsetWidth,x=Math.max(0,Math.min(W-w,(v.x+1)/2*W-w/2)),y=Math.max(0,(1-v.y)/2*H-40);b.style.transform=`translate(${x}px,${y}px)`})};
+requestAnimationFrame(frame);
+}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
