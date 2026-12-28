@@ -2,7 +2,7 @@
 
 The portfolio website of Muhammad Mohsin, a freelance AI automation developer. It shows my n8n workflows, AI voice agents and web projects.
 
-### [View the live website](https://mohsinch-portfolio.netlify.app)
+### [View the live website](https://mohsin-chportfolio.netlify.app)
 
 ## What's inside
 
