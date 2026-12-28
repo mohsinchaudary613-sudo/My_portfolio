@@ -18,9 +18,27 @@ const prepared = rows.map(r => {
   return { r, sentences, titleWords, len: sentences.reduce((n, s) => n + s.length, 0) };
 });
 
-export function search(query) {
-  const q = [...new Set(words(query))];
-  if (q.length === 0) return '';
+// The books the owner added: 'information system, page 3' belongs to the book 'information system'
+const bookOf = r => r.source_type === 'book' ? String(r.source_name).replace(/, page \d+$/, '') : r.source_type === 'outline' ? String(r.source_name).replace(/, table of contents.*$/, '') : '';
+const books = [...new Set(rows.filter(r => r.source_type === 'book').map(bookOf))].map(name => {
+  const row = rows.find(r => bookOf(r) === name);
+  return { name, title: row.course_title, titleWords: words(row.course_title), code: row.course_code.toLowerCase().replace('-', '') };
+});
+
+// Does the student ask what a certain book says? Then only that book is searched.
+export function namedBook(question) {
+  if (!/\b(book|books|kitab|kitaab|textbook)\b|\u06a9\u062a\u0627\u0628/i.test(question)) return null;
+  const said = new Set(words(question)), plain = question.toLowerCase().replace(/[\s-]/g, '');
+  return books.find(b => plain.includes(b.code) || b.titleWords.every(w => said.has(w))) ?? null;
+}
+
+// Returns { text, sources }: the passages for the model and the source name of each passage
+export function search(query, book = null) {
+  const skip = new Set(book ? [...book.titleWords, ...words('book books notes')] : []);
+  let q = [...new Set(words(query))];
+  if (q.some(w => !skip.has(w))) q = q.filter(w => !skip.has(w));
+  if (q.length === 0) return { text: '', sources: [] };
+  const pool = book ? prepared.filter(p => bookOf(p.r) === book.name) : prepared;
 
   // Is the student asking for the list of units, chapters or topics of a book?
   const listWords = new Set(words('unit units chapter chapters topic topics section sections content contents outline list heading headings syllabus lesson lessons index name names'));
@@ -28,13 +46,15 @@ export function search(query) {
   const wantsList = q.some(w => listWords.has(w));
   const subjectWords = q.filter(w => !listWords.has(w) && !extraWords.has(w) && !/^\d+$/.test(w));
   const isRightOutline = r => {
-    if (!wantsList || r.source_type !== 'outline' || subjectWords.length === 0) return false;
+    if (!wantsList || r.source_type !== 'outline') return false;
+    if (book) return true;
+    if (subjectWords.length === 0) return false;
     const name = new Set(words(r.course_title + ' ' + r.course_code + ' ' + r.source_name));
     return subjectWords.every(w => name.has(w));
   };
 
   const wanted = new Set(q);
-  const docs = prepared.map(({ r, sentences, titleWords, len }) => {
+  const docs = pool.map(({ r, sentences, titleWords, len }) => {
     const tf = new Map();
     let together = 0;                                          // most question words found in one sentence
     for (const s of sentences) {
@@ -73,7 +93,7 @@ export function search(query) {
     perSource[key] = (perSource[key] ?? 0) + 1;
     best.push(d);
   }
-  return best.map((d, i) => '[' + (i + 1) + '] ' + d.r.course_code + ' ' + d.r.course_title + ' | ' + d.r.topic
+  return { sources: best.map(d => d.r.source_name), text: best.map((d, i) => '[' + (i + 1) + '] ' + d.r.course_code + ' ' + d.r.course_title + ' | ' + d.r.topic
     + '\nSource: ' + d.r.source_name + (d.r.source_url ? ' ' + d.r.source_url : '')
-    + '\n' + String(d.r.content).slice(0, 1500)).join('\n\n');
+    + '\n' + String(d.r.content).slice(0, 1500)).join('\n\n') };
 }

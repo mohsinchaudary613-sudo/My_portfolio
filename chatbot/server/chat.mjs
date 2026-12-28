@@ -1,6 +1,7 @@
 // The brain of Mohsin AI Assistant. The page sends a question here and gets the answer back.
 // The Groq key is read from the Netlify setting GROQ_API_KEY. Never write the key in this file.
-import { search } from '../../lib/search.mjs';
+import { search, namedBook } from '../../lib/search.mjs';
+import { findAyat } from '../../lib/ayat.mjs';
 import systemPrompt from '../../lib/prompt.mjs';
 
 const GROQ = 'https://api.groq.com/openai/v1/chat/completions';
@@ -61,6 +62,15 @@ async function makeQuery(question, history, attached) {
   }
 }
 
+// Turns the hidden line 'USED: 1,3' into a Source line for the student
+function tidy(answer, sources) {
+  const used = [...answer.matchAll(/^[\s*_(]*USED\s*:\s*([^\n]*)$/gim)].pop();
+  const text = answer.replace(/^[\s*_(]*USED\s*:[^\n]*$/gim, '').trim();
+  if (!used || !sources.length || /^[\s*_]*Source\s*:/im.test(text)) return text;
+  const names = [...new Set((used[1].match(/\d+/g) ?? []).map(n => sources[n - 1]).filter(Boolean))];
+  return names.length ? text + '\n\nSource: ' + names.join('; ') : text;
+}
+
 export default async req => {
   const origin = req.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(req.url).host) return send('This address works only from the assistant page.', true, '', 403);
@@ -88,16 +98,29 @@ export default async req => {
   }
 
   const attached = Boolean(images.length || fileText);
-  const query = await makeQuery(question, history, attached);
-  const passages = query ? search(query).slice(0, attached ? 3000 : 6500) : '';
+  // Ayat are shown from the stored text. The model only explains the translation.
+  const ayat = attached ? null : findAyat(question);
+  if (ayat && !ayat.ok) return send(ayat.block);
+
+  const book = attached || ayat ? null : namedBook(question);
+  const query = ayat ? '' : await makeQuery(question, history, attached);
+  let found = query ? search(query, book) : { text: '', sources: [] };
+  const missing = Boolean(book && query && !found.text);     // the named book says nothing about it
+  if (missing) found = search(query);
+  const passages = found.text.slice(0, attached ? 3000 : 6500);
 
   const system = systemPrompt
-    + (passages ? '\n\n=== PASSAGES FROM THE KNOWLEDGE BASE ===\n' + passages + '\n=== END OF PASSAGES ===\nIf any passage above supports your answer, the last line of your reply must be: Source: followed by the name from the Source line of that passage, without the web address. If no passage fits, write no Source line.' : query ? '\n\n=== PASSAGES FROM THE KNOWLEDGE BASE ===\nNothing was found.' : '')
+    + (ayat ? '\n\n=== AYAT SHOWN TO THE STUDENT ===\n' + ayat.label + '. The page already shows the Arabic text and this Urdu translation above your reply:\n' + ayat.urdu
+      + '\n=== END ===\nDo not repeat the ayat and do not write any Arabic. In 2 to 5 short lines, explain the meaning only from this translation, and answer what the student asked. Give no fatwa and no opinion of your own. For tafseer, tell the student to ask the teacher.' : '')
+    + (passages ? '\n\n=== PASSAGES FROM THE KNOWLEDGE BASE ===\n' + passages + '\n=== END OF PASSAGES ===' : query ? '\n\n=== PASSAGES FROM THE KNOWLEDGE BASE ===\nNothing was found.' : '')
+    + (book && !missing ? '\nThe student asked about the book "' + book.title + '". All passages above are from that book. Answer only from them. If they do not answer the question, say that this was not found in the book.' : '')
+    + (missing ? '\nThe student asked about the book "' + book.title + '", but nothing about this was found in it. Say that in the first line, then answer from the passages above.' : '')
     + (images.length ? '\n\n=== NOTES FROM THE ATTACHED PHOTO(S) ===\n' + (photoNotes || 'The photo could not be read this time.') : '')
     + (fileText ? '\n\n=== TEXT FROM EARLIER OR ATTACHED FILES ===\n' + fileText : '');
   const messages = [{ role: 'system', content: system }, ...history, { role: 'user', content: question
     + (images.length ? '\n(The student attached ' + images.length + ' photo(s) to this message.)' : '')
-    + (fileNames ? '\n(Attached: ' + fileNames + ')' : '') }];
+    + (fileNames ? '\n(Attached: ' + fileNames + ')' : '')
+    + (passages ? '\n\n(Note from the app, not from the student: after your reply add one last line, USED: with the numbers of the passages that support your answer, such as USED: 1,3. Write USED: none if no passage supports it. Do not write a Source line.)' : '') }];
 
   // The free plan reads about 8000 tokens a minute, so drop the oldest messages when everything together is too long
   while (messages.length > 2 && messages.reduce((n, m) => n + m.content.length, 0) > 20000) messages.splice(1, 1);
@@ -107,9 +130,10 @@ export default async req => {
   for (const model of [MAIN, BACKUP]) {
     try {
       const answer = (await groq({ model, temperature: 0.3, max_completion_tokens: 1800, messages }, model === MAIN ? 16 : 12)).replace(/\u3010[^\u3011]*\u3011/g, '').trim();
-      if (answer) return send(answer, false, photoNotes);
+      if (answer) return send(ayat ? ayat.block + '\n\n---\n\n' + tidy(answer, []) + '\n\nSource: Quran-e-Majeed, tarjuma Maulana Fateh Muhammad Jalandhari (Tanzil.net)' : tidy(answer, found.sources), false, photoNotes);
     } catch (e) { status = e.status; console.error(e.message); }
   }
+  if (ayat) return send(ayat.block + '\n\nSource: Quran-e-Majeed, tarjuma Maulana Fateh Muhammad Jalandhari (Tanzil.net)');
   if (status === 401) return send('Groq key kaam nahi kar rahi. Netlify mein GROQ_API_KEY check karein.', true, photoNotes);
   return send('Abhi bohat zyada sawal aa rahe hain. Ek minute baad Try again dabayein.', true, photoNotes);
 };

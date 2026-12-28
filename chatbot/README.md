@@ -37,6 +37,9 @@ HTML, CSS, JavaScript, Netlify Functions and Groq.
 - `server/chat.mjs`: takes the question and returns the answer
 - `server/search.mjs`: searches the knowledge base
 - `server/prompt.mjs`: the instructions for the assistant
+- `server/ayat.mjs`: shows an ayah of four surahs from a stored text, so the AI never writes Quran text itself
+
+Quran text: King Fahd Quran Complex (Indo-Pak script). Urdu translation: Maulana Fateh Muhammad Jalandhari, from Tanzil.net.
 
 The knowledge base file is not included, so this folder shows how the project works but does not run by itself. The Groq key is kept in a private Netlify setting, never in the code.
 
