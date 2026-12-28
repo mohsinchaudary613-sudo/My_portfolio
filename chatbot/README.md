@@ -8,11 +8,14 @@ A study assistant for students of the Diploma of Associate Engineering in Inform
 
 ## What it does
 
-- Answers questions in Roman Urdu or English
-- Searches a knowledge base of course material before answering, and often names its source
-- Reads photos and files (PDF, Word, text) sent with a question
-- Keeps old chats in your own browser
-- Has four theme choices: System, Light, Dark and Aurora
+- Answers in Roman Urdu, English or Urdu, and shows the answer while it is being written
+- Searches a knowledge base of course material first, and opens the part of the source it used
+- Suggests what to ask next
+- Reads photos and files (PDF, Word, PowerPoint, Excel, text) sent with a question
+- Shows an ayah of four surahs with its Urdu translation from a stored text
+- Lets you edit a question, stop an answer, like or dislike it, and save a chat as PDF
+- Keeps old chats in your own browser, with search and pins
+- Can be installed like an app, and has System, Light, Dark and Aurora themes
 
 | Light | Aurora |
 |---|---|
@@ -36,6 +39,7 @@ HTML, CSS, JavaScript, Netlify Functions and Groq.
 - `index.html`: the web page
 - `server/chat.mjs`: takes the question and returns the answer
 - `server/search.mjs`: searches the knowledge base
+- `server/feedback.mjs`: saves likes and dislikes
 - `server/prompt.mjs`: the instructions for the assistant
 - `server/ayat.mjs`: shows an ayah of four surahs from a stored text, so the AI never writes Quran text itself
 

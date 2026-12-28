@@ -7,6 +7,7 @@
 <meta name="description" content="A free study assistant for DAE ICT students. Ask about subjects, coding, networking and exams, and add files or photos to your question.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1.500' y='1.500' width='29' height='29' rx='8.500' fill='%231d3fa0'/%3E%3Cpath d='M8 22.500V10.500l8 8.500 8-8.500v12' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='8' cy='22.500' r='2.900' fill='%23ff9a3d'/%3E%3Ccircle cx='16' cy='19' r='2.900' fill='%233ddc97'/%3E%3Ccircle cx='24' cy='22.500' r='2.900' fill='%235aa9ff'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><meta property="og:title" content="Mohsin AI Assistant for DAE ICT"><meta property="og:description" content="A free study assistant for DAE ICT students. Ask in Roman Urdu or English."><meta property="og:image" content="https://daeictchatbot.netlify.app/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400&family=Noto+Nastaliq+Urdu:wght@400;600&family=Scheherazade+New&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem('mai_theme')||'system',k={light:'2',dark:'1',aurora:'3'}[t]||(matchMedia('(prefers-color-scheme: dark)').matches?'1':'2');document.documentElement.dataset.look=k;if(k==='1')document.documentElement.classList.add('dark');if(localStorage.getItem('mai_side')==='closed')document.documentElement.classList.add('side-closed')}catch(e){}</script>
@@ -241,6 +242,32 @@ html{overflow:hidden}.app{overflow:hidden}.main{overflow:clip}.scene.slim{paddin
 [data-look="2"] .seg:not(.picks){background:#e3ecff}[data-look="3"] .seg:not(.picks){background:#ece6fd}[data-look="3"] dialog:not(.view),[data-look="3"] .pop{background:#fff}
 
 .body .ayah{border:0;border-radius:14px;background:color-mix(in srgb,currentColor 6%,transparent);padding:14px 20px;color:inherit;text-align:right;font:400 27px/2.15 'Scheherazade New','Amiri Quran','Noto Naskh Arabic',serif}.body .ayah p{margin:0}.body p.urdu{text-align:right}
+
+/* ===== Answers like a modern assistant ===== */
+.acts .mini{font-size:0;gap:0;padding:7px;color:var(--faint)}.acts .mini svg{width:18px;height:18px}.acts .mini:hover{color:var(--ink)}.acts .mini[aria-pressed=true]{color:var(--blue)}.acts .mini[aria-pressed=true] svg{fill:color-mix(in srgb,var(--blue) 26%,transparent)}
+.me .acts{margin:-4px 0 0;opacity:0;transition:opacity .15s}.me:hover .acts,.me:focus-within .acts{opacity:1}@media(hover:none){.me .acts{opacity:1}}
+.srcs{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:"Schibsted Grotesk",system-ui;line-height:1.300}.srcs>span{font-size:13.500px;color:var(--faint)}
+.src{display:inline-flex;align-items:center;gap:7px;max-width:280px;border:1px solid var(--line);border-radius:9px;padding:5px 10px 5px 6px;font-size:13.500px;color:var(--soft);background:var(--bg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .15s,color .15s}.src:hover{border-color:var(--blue);color:var(--ink)}
+.src i{font-style:normal;font-size:12px;font-weight:650;min-width:19px;height:19px;border-radius:6px;display:grid;place-items:center;background:var(--hover);color:var(--ink);flex:none}
+.next{display:grid;margin-top:12px;max-width:560px}.next button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;padding:10px 4px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.400;transition:color .15s,padding .2s var(--ease)}.next button:last-child{border-bottom:1px solid var(--line)}.next button:hover{color:var(--ink);padding-inline-start:10px}.next svg{width:17px;height:17px;color:var(--faint)}
+.cut{font-size:13.500px;color:var(--faint);margin:6px 0 0}
+.live .body>:last-child:not(.codebox):not(.table):not(.ayah)::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-inline-start:6px;vertical-align:1px;animation:beat 1s ease-in-out infinite alternate}@keyframes beat{to{opacity:.35;transform:scale(.750)}}
+.wait>span{background:linear-gradient(100deg,var(--faint) 35%,var(--ink) 50%,var(--faint) 65%) 0 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.900s linear infinite}@keyframes shine{from{background-position:140% 0}to{background-position:-100% 0}}
+.edit{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}.edit textarea{display:block;width:100%;border:0;outline:0;background:none;resize:none;min-height:48px;margin-bottom:8px;color:var(--ink)}.edit:focus-within{border-color:var(--blue)}
+.why textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 12px;margin:4px 0 10px;resize:vertical}.reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.reasons button{border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14.500px;color:var(--soft)}.reasons button[aria-pressed=true]{border-color:var(--blue);color:var(--ink);background:color-mix(in srgb,var(--blue) 14%,transparent)}
+#srcText{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:var(--code);border:1px solid var(--line);font-size:15px;line-height:1.600;max-height:46vh;overflow:auto;overflow-wrap:anywhere}#srcTitle{overflow-wrap:anywhere}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:14px;color:var(--soft);margin:4px 0 16px}@media(pointer:coarse){.keys{display:none}}kbd{font:600 12px/1 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:3px 6px;background:var(--code)}
+#setDlg{width:min(540px,calc(100vw - 32px));max-height:min(92dvh,860px);overflow:auto}#setDlg .seg button{padding:6px 11px}
+#dlg textarea{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){.live .body>:last-child::after,.wait>span{animation:none!important}.wait>span{color:var(--soft);background:none}}
+@media print{
+ @page{margin:16mm}html,body{height:auto!important}body{overflow:visible!important;background:#fff!important;color:#000!important}.side,.top,.dock,.fx,.jump,.acts,.mini,.next,.toast,.face,.scrim,.drop,dialog,iframe{display:none!important}
+ .app,.main,.scroll{display:block!important;height:auto!important;overflow:visible!important;background:none!important}.thread{max-width:none;padding:0}
+ .me .text{background:none!important;color:#000!important;font-weight:650;padding:0;max-width:none;border-radius:0}.me{align-items:flex-start}.bot{display:block}.bot .body{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;color:#000}.codebox,.ayah,.body .table{break-inside:avoid}.msg{margin-bottom:14px}.srcs{border-color:#ccc}
+}
+
+.body th,.body td{min-width:52px}
 </style>
 </head>
 <body>
@@ -266,6 +293,12 @@ html{overflow:hidden}.app{overflow:hidden}.main{overflow:clip}.scene.slim{paddin
 <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/></symbol>
 <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13M6.500 12.500 12 18l5.500-5.500"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M7.500 10.500v9H4.500v-9zM7.500 10.500 11 3.500a2.200 2.200 0 0 1 2.300 2.600l-.700 3.400h5a2 2 0 0 1 2 2.400l-1.200 6a2 2 0 0 1-2 1.600H7.500"/></symbol>
+<symbol id="i-dislike" viewBox="0 0 24 24"><path d="M16.500 13.500v-9h3v9zM16.500 13.500 13 20.500a2.200 2.200 0 0 1-2.300-2.600l.700-3.400h-5a2 2 0 0 1-2-2.400l1.200-6a2 2 0 0 1 2-1.600h8.900"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500V3.500M8 7l4-3.500L16 7M6.500 11H5v9.500h14V11h-1.500"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.500h6l-.800 6 3.300 3.500v1.500h-11V13l3.300-3.500zM12 14.500v6"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M6 5v6a3 3 0 0 0 3 3h9M14 10l4 4-4 4"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><path d="M12 4v10M8 10.500l4 4 4-4M5 16.500v3h14v-3"/></symbol>
 </defs></svg>
 
 <div class="app">
@@ -278,6 +311,7 @@ html{overflow:hidden}.app{overflow:hidden}.main{overflow:clip}.scene.slim{paddin
     <button class="new" id="newChat"><svg><use href="#i-new"/></svg>New chat</button>
     <label class="find"><svg><use href="#i-search"/></svg><input id="find" type="search" placeholder="Search chats" aria-label="Search chats"></label>
     <nav class="list" id="list" aria-label="Chat history"></nav>
+    <button class="settings" id="install" hidden><svg><use href="#i-app"/></svg>Install app</button>
     <div class="foot"><button class="settings" id="openSettings"><svg><use href="#i-gear"/></svg>Settings</button><button class="icon" id="quick" aria-label="Change theme"><svg><use href="#i-theme"/></svg></button></div>
   </aside>
 
@@ -340,10 +374,14 @@ html{overflow:hidden}.app{overflow:hidden}.main{overflow:clip}.scene.slim{paddin
 <dialog id="dlg" aria-labelledby="dlgTitle"><form method="dialog"><h2 id="dlgTitle"></h2><div id="dlgBody"></div><div class="dlg-row"><button value="no" class="btn" id="dlgNo">Cancel</button><button value="yes" class="btn main-btn" id="dlgYes">Save</button></div></form></dialog>
 <dialog id="setDlg" aria-labelledby="setTitle"><form method="dialog"><h2 id="setTitle">Settings</h2>
   <div class="set col"><span id="l1">Theme</span><div class="seg picks" role="radiogroup" aria-labelledby="l1" data-set="theme"><button type="button" data-v="system"><span class="sw s0"><i></i><i></i><i></i></span>System</button><button type="button" data-v="light"><span class="sw s2"><i></i><i></i><i></i></span>Light</button><button type="button" data-v="dark"><span class="sw s1"><i></i><i></i><i></i></span>Dark</button><button type="button" data-v="aurora"><span class="sw s3"><i></i><i></i><i></i></span>Aurora</button></div></div>
-  <div class="set"><span id="l2">Language you speak</span><div class="seg" role="radiogroup" aria-labelledby="l2" data-set="voice"><button type="button" data-v="ur-PK">Urdu</button><button type="button" data-v="en-US">English</button></div></div>
+  <div class="set"><span id="l4">Answers in</span><div class="seg" role="radiogroup" aria-labelledby="l4" data-set="reply"><button type="button" data-v="auto">Auto</button><button type="button" data-v="roman">Roman Urdu</button><button type="button" data-v="english">English</button><button type="button" data-v="urdu">اردو</button></div></div>
+  <div class="set"><span id="l5">Answer length</span><div class="seg" role="radiogroup" aria-labelledby="l5" data-set="length"><button type="button" data-v="short">Short</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="long">Detailed</button></div></div>
+  <div class="set"><span id="l2">Voice typing language</span><div class="seg" role="radiogroup" aria-labelledby="l2" data-set="voice"><button type="button" data-v="ur-PK">Urdu</button><button type="button" data-v="en-US">English</button></div></div>
   <div class="set"><span id="l3">Read answers aloud</span><div class="seg" role="radiogroup" aria-labelledby="l3" data-set="aloud"><button type="button" data-v="off">Off</button><button type="button" data-v="on">On</button></div></div>
-  <p class="fine">Your chats are saved in this browser only. When you ask a question, the text and attachments go to this website's server on Netlify and to Groq to get an answer. Do not add passwords or private documents.</p>
+  <div class="keys"><span><kbd>Ctrl</kbd> <kbd>K</kbd> Search chats</span><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>O</kbd> New chat</span><span><kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd> Copy last answer</span><span><kbd>/</kbd> Write a question</span></div>
+  <p class="fine">Your chats are saved in this browser only. When you ask a question, the text and attachments go to this website's server on Netlify and to Groq to get an answer. A dislike sends that question and answer to the owner. Do not add passwords or private documents.</p>
   <div class="dlg-row spread"><button type="button" class="btn danger" id="wipe">Delete all chats</button><button value="ok" class="btn main-btn">Done</button></div></form></dialog>
+<dialog id="srcDlg" aria-labelledby="srcTitle"><form method="dialog"><h2 id="srcTitle"></h2><blockquote id="srcText"></blockquote><div class="dlg-row"><a class="btn" id="srcLink" target="_blank" rel="noopener noreferrer">Open the page</a><button class="btn main-btn">Close</button></div></form></dialog>
 <dialog id="view" class="view" aria-label="Photo"><form method="dialog"><button class="icon" aria-label="Close"><svg><use href="#i-x"/></svg></button></form><img alt=""></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>/**
@@ -1813,11 +1851,11 @@ const groupOf = t => { const d = new Date(); d.setHours(0, 0, 0, 0); const n = d
 function drawList() {
   const list = $('list'), q = $('find').value.trim().toLowerCase();
   list.replaceChildren();
-  const found = chats.filter(c => !q || c.title.toLowerCase().includes(q) || c.messages.some(m => m.text.toLowerCase().includes(q))).sort((a, b) => b.updated - a.updated);
+  const found = chats.filter(c => !q || c.title.toLowerCase().includes(q) || c.messages.some(m => m.text.toLowerCase().includes(q))).sort((a, b) => !!b.pinned - !!a.pinned || b.updated - a.updated);
   if (!found.length) { list.append(el('p', 'empty', q ? 'No chat matches your search.' : 'Your chats will be saved here.')); return; }
   let last = '';
   for (const c of found) {
-    const g = groupOf(c.updated);
+    const g = c.pinned ? 'Pinned' : groupOf(c.updated);
     if (g !== last) { list.append(el('h3', '', g)); last = g; }
     const row = el('div', 'item' + (chat && c.id === chat.id ? ' on' : ''));
     const open = el('button', 'open', c.title); open.dir = 'auto'; open.title = c.title;
@@ -1832,14 +1870,18 @@ function closeMenus() { document.querySelectorAll('.float').forEach(n => n.remov
 function chatMenu(c, btn) {
   closeMenus();
   const m = el('div', 'pop float'); m.setAttribute('role', 'menu');
-  const a = el('button', '', 'Rename'), b = el('button', 'danger', 'Delete'); a.prepend(icon('pen')); b.prepend(icon('bin'));
-  for (const x of [a, b]) { x.setAttribute('role', 'menuitem'); m.append(x); }
+  const p = el('button', '', c.pinned ? 'Unpin' : 'Pin to top'), a = el('button', '', 'Rename'), t = el('button', '', 'Copy whole chat'), f = el('button', '', 'Save as PDF'), b = el('button', 'danger', 'Delete');
+  p.prepend(icon('pin')); a.prepend(icon('pen')); t.prepend(icon('copy')); f.prepend(icon('file')); b.prepend(icon('bin'));
+  p.onclick = async () => { closeMenus(); c.pinned = !c.pinned; await save(c); drawList(); };
+  t.onclick = async () => { closeMenus(); await copy(c.title + '\n\n' + c.messages.filter(m => !m.error).map(m => (m.role === 'user' ? 'Question: ' : 'Answer: ') + withSources(m)).join('\n\n')); toast('Chat copied'); };
+  f.onclick = () => { closeMenus(); closeDrawer(); if (chat !== c) openChat(c); setTimeout(() => window.print(), 350); };
+  for (const x of [p, a, t, f, b]) { x.setAttribute('role', 'menuitem'); m.append(x); }
   a.onclick = async () => { closeMenus(); const i = el('input'); i.value = c.title; i.maxLength = 80; i.setAttribute('aria-label', 'Chat name'); if (await ask('Rename chat', i, 'Save') && i.value.trim()) { c.title = i.value.trim(); await save(c); drawList(); drawTop(); } };
   b.onclick = async () => { closeMenus(); if (await ask('Delete this chat?', el('p', '', 'This removes "' + c.title + '" from this browser. It cannot be brought back.'), 'Delete', true)) { waiting.get(c.id)?.abort(); chats = chats.filter(x => x !== c); await store.del(c.id); if (chat === c) startNew(); else drawList(); } };
   document.body.append(m);
   const r = btn.getBoundingClientRect();
   m.style.position = 'fixed'; m.style.left = Math.min(r.left, innerWidth - m.offsetWidth - 8) + 'px'; m.style.top = (r.bottom + m.offsetHeight + 8 > innerHeight ? r.top - m.offsetHeight - 4 : r.bottom + 4) + 'px';
-  a.focus();
+  p.focus();
 }
 function ask(title, content, yes, danger) {
   return new Promise(done => {
@@ -1860,7 +1902,7 @@ async function copy(text) {
   try { await navigator.clipboard.writeText(text); } catch { const t = el('textarea'); t.value = text; document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
 }
 function mini(name, label, fn) {
-  const b = el('button', 'mini'); b.type = 'button'; b.append(icon(name), document.createTextNode(label)); b.onclick = () => fn(b); return b;
+  const b = el('button', 'mini'); b.type = 'button'; b.title = label; b.append(icon(name), document.createTextNode(label)); b.onclick = () => fn(b); return b;
 }
 const copyBtn = getText => mini('copy', 'Copy', async b => { await copy(getText()); b.replaceChildren(icon('ok'), document.createTextNode('Copied')); setTimeout(() => b.replaceChildren(icon('copy'), document.createTextNode('Copy')), 1600); });
 function answerBody(text) {
@@ -1892,7 +1934,10 @@ function messageNode(m, i, all) {
       }
       n.append(fs);
     }
-    if (m.text) { const t = el('div', 'text' + (isUrdu(m.text) ? ' urdu' : ''), m.text); t.dir = 'auto'; n.append(t); }
+    if (m.text) {
+      const t = el('div', 'text' + (isUrdu(m.text) ? ' urdu' : ''), m.text); t.dir = 'auto'; n.append(t);
+      const a = el('div', 'acts'); a.append(copyBtn(() => m.text), mini('pen', 'Edit question', () => editQuestion(m, n))); n.append(a);
+    }
     return n;
   }
   n.setAttribute('aria-label', 'Assistant'); { const s = icon('logo'); s.setAttribute('class', 'face'); n.append(s); }
@@ -1901,20 +1946,117 @@ function messageNode(m, i, all) {
   if (m.error) {
     n.append(el('div', 'err', m.text));
   } else {
-    n.append(answerBody(m.text));
-    acts.append(copyBtn(() => m.text));
+    const body = answerBody(m.text); n.append(body);
+    if (m.sources?.length) body.append(sourceRow(m.sources));
+    acts.append(copyBtn(() => withSources(m)));
     if ('speechSynthesis' in window) acts.append(mini('sound', 'Listen', b => speak(m.text, b)));
+    const up = mini('up', 'Good answer', () => rate(m, 'up')), down = mini('dislike', 'Bad answer', () => rate(m, 'down'));
+    up.setAttribute('aria-pressed', m.vote === 'up'); down.setAttribute('aria-pressed', m.vote === 'down'); acts.append(up, down);
+    if (navigator.share) acts.append(mini('share', 'Share', () => navigator.share({ text: withSources(m) }).catch(() => {})));
   }
   if (lastOne) acts.append(mini('redo', 'Try again', () => retry()));
   n.append(acts);
+  if (m.cut) n.append(el('p', 'cut', 'You stopped this answer.'));
+  if (lastOne && m.next?.length) {
+    const box = el('div', 'next'); box.setAttribute('aria-label', 'Questions you can ask next');
+    for (const q of m.next) { const b = el('button', '', q); b.type = 'button'; b.dir = 'auto'; b.append(icon('go')); b.onclick = () => { if (waiting.has(chat.id)) return; $('input').value = q; submit(); }; box.append(b); }
+    n.append(box);
+  }
   return n;
+}
+const withSources = m => m.text + (m.sources?.length ? '\n\nSource: ' + m.sources.map(x => x.name).join('; ') : '');
+/* Sources: small buttons that open the part of the book or page that was used */
+function sourceRow(list) {
+  const row = el('div', 'srcs'); row.dir = 'ltr'; row.append(el('span', '', list.length === 1 ? 'Source' : 'Sources'));
+  list.forEach((x, i) => { const b = el('button', 'src'); b.type = 'button'; b.append(el('i', '', i + 1), document.createTextNode(x.name.replace(/ \(CC BY-SA[^)]*\)/, ''))); b.title = x.name; b.onclick = () => openSource(x); row.append(b); });
+  return row;
+}
+function openSource(x) {
+  const link = /^https:\/\//.test(x.url || '') ? x.url : '';
+  $('srcTitle').textContent = x.name; $('srcText').textContent = x.text || ''; $('srcText').hidden = !x.text; $('srcText').dir = 'auto';
+  $('srcLink').hidden = !link; if (link) $('srcLink').href = link;
+  $('srcDlg').showModal();
+}
+/* Like and dislike */
+const tell = o => fetch('/api/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) }).then(r => { if (!r.ok) throw 0; });
+async function rate(m, vote) {
+  const c = chat;
+  if (m.vote === vote) return;
+  if (vote === 'down') {
+    const box = el('div', 'why'), note = el('textarea'); note.rows = 3; note.maxLength = 500; note.placeholder = 'What was wrong? (optional)'; note.setAttribute('aria-label', 'What was wrong');
+    const group = el('div', 'reasons'); let reason = '';
+    for (const r of ['Wrong answer', 'Hard to understand', 'Not complete', 'Wrong language']) { const b = el('button', '', r); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.onclick = () => { reason = r; group.querySelectorAll('button').forEach(y => y.setAttribute('aria-pressed', y === b)); }; group.append(b); }
+    box.append(group, note, el('p', 'fine', 'This question and answer will be sent to the owner of this assistant, to make it better.'));
+    if (!await ask('Tell us what went wrong', box, 'Send')) return;
+    const q = c.messages[c.messages.indexOf(m) - 1]?.text || '';
+    try { await tell({ vote, reason, note: note.value, question: q, answer: m.text }); } catch { toast('This could not be sent. Try again later.'); return; }
+  } else tell({ vote }).catch(() => {});
+  m.vote = vote; save(c); if (chat === c) draw(); toast('Thanks for your feedback');
+}
+function editQuestion(m, n) {
+  if (waiting.has(chat.id)) { toast('Wait for the answer first.'); return; }
+  const c = chat, box = el('div', 'edit'), t = el('textarea'), row = el('div', 'dlg-row'), no = el('button', 'btn', 'Cancel'), yes = el('button', 'btn main-btn', 'Send');
+  t.value = m.text; t.maxLength = 6000; t.dir = 'auto'; t.setAttribute('aria-label', 'Edit your question'); no.type = yes.type = 'button';
+  const fit = () => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 260) + 'px'; }; t.oninput = fit;
+  no.onclick = () => draw();
+  yes.onclick = () => { const v = t.value.trim(); if (!v) return; m.text = v; c.messages.splice(c.messages.indexOf(m) + 1); send(c, m); };
+  t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); yes.click(); } if (e.key === 'Escape') { e.stopPropagation(); draw(); } };
+  row.append(no, yes); box.append(t, row); n.querySelector('.text').replaceWith(box); n.querySelector('.acts')?.remove(); fit(); t.focus(); t.setSelectionRange(t.value.length, t.value.length);
+}
+/* The answer appears while it is being written */
+const live = new Map();             // chat id -> { full, shown, step }
+const steps = { photo: 'Reading your photo', search: 'Searching the books and notes', write: 'Writing the answer' };
+function liveNode(l) {
+  const n = el('div', 'msg bot live'); { const s = icon('logo'); s.setAttribute('class', 'face'); n.append(s); }
+  n.append(answerBody(l.full.slice(0, l.shown))); return n;
+}
+function follow(l) {                 // moves the question to the top while the answer grows, until the student scrolls
+  const q = [...$('thread').querySelectorAll('.me')].pop(), s = $('scroll'); if (!q || !l.follow) return;
+  const top = q.offsetTop - $('thread').offsetTop - 8; if (s.scrollTop < top) s.scrollTop = Math.min(top, s.scrollTop + Math.max(6, (top - s.scrollTop) / 5)); else l.follow = false;
+}
+for (const e of ['wheel', 'touchmove']) $('scroll').addEventListener(e, () => { const l = live.get(chat?.id); if (l) l.follow = false; }, { passive: true });
+function play(c, l) {               // shows the new letters at an even speed
+  if (l.job) return;
+  let last = 0;
+  const tick = now => {
+    l.job = 0;
+    if (live.get(c.id) !== l) return;
+    if (l.shown < l.full.length && now - last > 33) {
+      last = now; l.shown = calm.matches ? l.full.length : Math.min(l.full.length, l.shown + Math.max(4, Math.ceil((l.full.length - l.shown) / 14)));
+      if (chat === c) {
+        const s = $('scroll'), old = $('thread').querySelector('.live, .wait'), n = liveNode(l);
+        if (old) old.replaceWith(n); else $('thread').append(n);
+        follow(l);
+        onScroll();
+      }
+    }
+    if (l.shown < l.full.length) l.job = requestAnimationFrame(tick); else l.idle?.();
+  };
+  l.job = requestAnimationFrame(tick);
+}
+const played = (c, l) => new Promise(done => { if (document.hidden || chat !== c || calm.matches || l.shown >= l.full.length) return done(); l.idle = done; play(c, l); setTimeout(done, 2500); });
+async function readAnswer(r, c, l) {
+  const reader = r.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = '', result = null;
+  for (;;) {
+    const { value, done } = await reader.read(); if (done) break;
+    const lines = (rest + value).split('\n'); rest = lines.pop();
+    for (const line of lines) {
+      if (!line) continue; const o = JSON.parse(line);
+      if (o.step) { l.step = steps[o.step] || ''; const t = document.querySelector('.wait > span'); if (chat === c && t) t.textContent = l.step; }
+      if (o.reset != null) { l.full = o.reset; l.shown = Math.min(l.shown, l.full.length); }
+      if (o.text) { l.full += o.text; play(c, l); }
+      if (o.done) result = o.done;
+    }
+  }
+  if (!result) throw new Error('server');
+  return result;
 }
 function waitNode() {
   const n = el('div', 'msg bot wait'); { const s = icon('logo'); s.setAttribute('class', 'face'); n.append(s); } n.setAttribute('role', 'status');
   const c = el('div', 'byte'); c.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < 8; i++) { const x = el('i'); x.style.setProperty('--n', i); c.append(x); }
   const hasPhoto = chat.messages.at(-1)?.files?.some(f => f.thumb);
-  n.append(c, el('span', '', hasPhoto ? 'Reading your photo' : 'Finding the answer'));
+  n.append(c, el('span', '', live.get(chat.id)?.step || (hasPhoto ? steps.photo : steps.search)));
   return n;
 }
 function drawTop() { $('topTitle').textContent = chat?.messages.length ? chat.title : ''; document.title = chat?.messages.length ? chat.title + ' | Mohsin AI' : 'Mohsin AI Assistant for DAE ICT'; }
@@ -1924,10 +2066,12 @@ function draw(move) {
   $('main').classList.toggle('start', empty);
   $('thread').replaceChildren(...chat.messages.map((m, i, all) => { const n = messageNode(m, i, all); if (m === fresh) { n.classList.add('new-msg'); n.querySelectorAll('.body > *').forEach((x, k) => x.style.setProperty('--k', Math.min(k, 12))); } return n; }));
   fresh = null;
-  if (waiting.has(chat.id)) { const w = waitNode(); w.classList.add('new-msg'); $('thread').append(w); }
+  const l = live.get(chat.id); $('thread').setAttribute('aria-busy', waiting.has(chat.id));
+  if (waiting.has(chat.id)) { if (l?.shown) $('thread').append(liveNode(l)); else { const w = waitNode(); w.classList.add('new-msg'); $('thread').append(w); } }
   drawTop(); drawList(); drawSend();
   if (was !== empty) { nextHint(); requestAnimationFrame(wires); }
   if (was !== empty && from.width && !calm.matches) { const to = box.getBoundingClientRect(); box.animate([{ transform: 'translateY(' + (from.top - to.top) + 'px)' }, { transform: 'none' }], { duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+  if (!move) s.scrollTop = old;
   if (move === 'end') s.scrollTop = s.scrollHeight;
   if (move === 'question' || move === 'glide') {
     const q = [...$('thread').querySelectorAll('.me')].pop(), top = q ? Math.max(0, q.offsetTop - $('thread').offsetTop - 8) : 0;
@@ -2102,31 +2246,36 @@ function retry() {
 // The last few messages, so the assistant understands follow-up questions
 const recent = (c, m) => c.messages.slice(0, c.messages.indexOf(m)).filter(x => !x.error && x.text).slice(-6).map(x => ({ role: x.role === 'bot' ? 'assistant' : 'user', text: x.text.slice(0, 1500) }));
 async function send(c, m) {
-  const stop = new AbortController(); waiting.set(c.id, stop); c.updated = Date.now(); save(c); pref.set('last', c.id);
-  const slow = setTimeout(() => { const t = document.querySelector('.wait > span'); if (chat === c && t) t.textContent = 'Almost ready'; }, 7000);
+  const stop = new AbortController(), l = { full: '', shown: 0, step: '', follow: true }; waiting.set(c.id, stop); live.set(c.id, l); c.updated = Date.now(); save(c); pref.set('last', c.id);
   if (chat === c) { fresh = m; draw('glide'); }
-  const timer = setTimeout(() => stop.abort('slow'), 120000);
+  const timer = setTimeout(() => stop.abort('slow'), 90000);
   let reply;
   try {
     const r = await fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal,
-      body: JSON.stringify({ history: recent(c, m), chatInput: m.text, images: m.images || [], fileText: fileContext(c, m.text, m.docIds || []), fileNames: (m.files || []).filter(f => !f.thumb).map(f => f.name).join(', ') }),
+      body: JSON.stringify({ history: recent(c, m), chatInput: m.text, language: pref.get('reply', 'auto'), length: pref.get('length', 'normal'), images: m.images || [], fileText: fileContext(c, m.text, m.docIds || []), fileNames: (m.files || []).filter(f => !f.thumb).map(f => f.name).join(', ') }),
     });
     if (!r.ok) throw new Error('server');
-    let data = await r.json(); if (Array.isArray(data)) data = data[0];
-    const text = String(data?.output ?? data?.text ?? '').trim();
+    const data = /ndjson/.test(r.headers.get('content-type') || '') ? await readAnswer(r, c, l) : await r.json();
+    const text = String(data?.output ?? '').trim();
     if (!text) throw new Error('server');
     reply = { role: 'bot', text, error: !!data.busy };
-    if (data.photoNotes) { const d = { id: newId(), name: 'Notes from ' + m.files.filter(f => f.thumb).map(f => f.name).join(', ').slice(0, 80), text: String(data.photoNotes) }; c.docs = c.docs.filter(x => x.from !== m); c.docs.push(d); }
-    if (!reply.error) delete m.images;                 // the photo was read, so only the small copy stays saved
+    if (data.sources?.length) reply.sources = data.sources;
+    if (data.next?.length) reply.next = data.next;
+    if (data.photoNotes) { const d = { id: newId(), name: 'Notes from ' + m.files.filter(f => f.thumb).map(f => f.name).join(', ').slice(0, 80), text: String(data.photoNotes) }; c.docs.push(d); }
+    if (!reply.error) { delete m.images; await played(c, l); }                 // the photo was read, so only the small copy stays saved
   } catch (e) {
-    const why = stop.signal.aborted ? (stop.signal.reason === 'slow' ? 'The answer took too long. Try again.' : 'You stopped this answer.') : !navigator.onLine ? 'You are offline. Connect to the internet and try again.' : 'The assistant did not answer. Wait a minute and try again.';
-    reply = { role: 'bot', text: why, error: true };
+    const mine = stop.signal.aborted && stop.signal.reason !== 'slow';
+    if (mine && l.shown > 40) reply = { role: 'bot', text: l.full.slice(0, l.shown).trim(), cut: true };       // keep what was written so far
+    else {
+      const why = stop.signal.aborted ? (mine ? 'You stopped this answer.' : 'The answer took too long. Try again.') : !navigator.onLine ? 'You are offline. Connect to the internet and try again.' : 'The assistant did not answer. Wait a minute and try again.';
+      reply = { role: 'bot', text: why, error: true };
+    }
   }
-  clearTimeout(timer); clearTimeout(slow); waiting.delete(c.id);
+  clearTimeout(timer); waiting.delete(c.id); live.delete(c.id);
   if (!chats.includes(c)) return;                      // the chat was deleted while waiting
   c.messages.push(reply); c.updated = Date.now(); save(c);
-  if (chat === c) { fresh = reply; draw('question'); if (!reply.error && pref.get('aloud', 'off') === 'on') speak(reply.text); } else { drawList(); toast('New answer in "' + c.title + '"'); }
+  if (chat === c) { if (l.shown) { draw(); if (l.follow) draw('question'); } else { fresh = reply; draw('question'); } if (!reply.error && pref.get('aloud', 'off') === 'on') speak(reply.text); } else { drawList(); toast('New answer in "' + c.title + '"'); }
 }
 
 /* ---------- Voice ---------- */
@@ -2173,7 +2322,21 @@ $('addBtn').onclick = e => { e.stopPropagation(); const open = $('addMenu').hidd
 $('addMenu').onclick = e => { const b = e.target.closest('button'); if (b) { closeMenus(); $({ photo: 'pickPhoto', cam: 'pickCam', file: 'pickFile' }[b.dataset.pick]).click(); } };
 for (const id of ['pickPhoto', 'pickCam', 'pickFile']) $(id).onchange = e => { const f = [...e.target.files]; e.target.value = ''; addFiles(f); };
 addEventListener('click', e => { if (!e.target.closest('.pop')) closeMenus(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenus(); closeDrawer(); } });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenus(); closeDrawer(); return; }
+  if (document.querySelector('dialog[open]')) return;
+  const k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey, writing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
+  if (ctrl && k === 'k') { e.preventDefault(); if (small()) root.classList.add('side-open'); else root.classList.remove('side-closed'); $('find').focus(); $('find').select(); }
+  else if (ctrl && e.shiftKey && k === 'o') { e.preventDefault(); startNew(); }
+  else if (ctrl && e.shiftKey && k === 'c') { const m = chat.messages.filter(x => x.role === 'bot' && !x.error).at(-1); if (m) { e.preventDefault(); copy(withSources(m)).then(() => toast('Last answer copied')); } }
+  else if (k === '/' && !ctrl && !writing) { e.preventDefault(); $('input').focus(); }
+});
+/* Installing the assistant like an app */
+let install = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); install = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { install = null; $('install').hidden = true; toast('The app is installed'); });
+$('install').onclick = async () => { closeDrawer(); await install?.prompt(); };
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
 $('input').onpaste = e => { const f = [...e.clipboardData.files]; if (f.length) { e.preventDefault(); addFiles(f); } };
 let drags = 0; const hasFiles = e => [...(e.dataTransfer?.types || [])].includes('Files');
 addEventListener('dragenter', e => { if (hasFiles(e)) { drags++; $('drop').hidden = false; } });
@@ -2181,7 +2344,7 @@ addEventListener('dragleave', e => { if (hasFiles(e) && --drags <= 0) { drags = 
 addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
 addEventListener('drop', e => { if (hasFiles(e)) { e.preventDefault(); drags = 0; $('drop').hidden = true; addFiles([...e.dataTransfer.files]); } });
 
-const defaults = { theme: 'system', voice: 'ur-PK', aloud: 'off' };
+const defaults = { theme: 'system', voice: 'ur-PK', aloud: 'off', reply: 'auto', length: 'normal' };
 const darkMode = matchMedia('(prefers-color-scheme: dark)');
 const lookOf = t => ({ light: '2', dark: '1', aurora: '3' })[t] || (darkMode.matches ? '1' : '2');      // System follows the device
 function theme() { const l = lookOf(pref.get('theme', 'system')); root.dataset.look = l; root.classList.toggle('dark', l === '1'); document.querySelector('meta[name=theme-color]').content = { 1: '#0a1326', 2: '#1746a2', 3: '#f4f1ff' }[l]; wires(); }
@@ -2213,7 +2376,7 @@ const code = [['main.c', '<u>int</u> marks = <s>85</s>;', '<u>if</u> (marks &gt;
 const term = [['C:\\&gt; ipconfig', 'IPv4: <s>192.168.1.5</s>'], ['C:\\&gt; ping 8.8.8.8', 'Reply: <s>time=24ms</s>'], ['C:\\&gt; hostname', '<s>LAB-PC-07</s>']];
 const typed = lines => lines.map((l, i) => '<span class="ty" style="--i:' + i + '">' + l + '</span>').join('');
 let shown = 0;
-function live() { const c = code[shown % code.length]; $('codeName').textContent = c[0]; $('codeBox').innerHTML = typed(c.slice(1)); $('termBox').innerHTML = typed(term[shown % term.length]) + '<b class="cur"></b>'; shown++; }
+function demo() { const c = code[shown % code.length]; $('codeName').textContent = c[0]; $('codeBox').innerHTML = typed(c.slice(1)); $('termBox').innerHTML = typed(term[shown % term.length]) + '<b class="cur"></b>'; shown++; }
 const hints = ['Ask about any DAE ICT topic', 'For loop aur while loop mein kya farq hai?', 'Is photo ka sawal hal karo', 'Primary key kya hoti hai?', 'Kal exam hai, important questions do', 'Mera PC slow hai, kya karun?'];
 let hint = 0, hintJob;
 function nextHint() {                                  // types a new example question in the empty box
@@ -2222,7 +2385,7 @@ function nextHint() {                                  // types a new example qu
   if (calm.matches) { i.placeholder = hints[0]; return; }
   const t = hints[++hint % hints.length]; let n = 0; hintJob = setInterval(() => { i.placeholder = t.slice(0, ++n); if (n >= t.length) clearInterval(hintJob); }, 38);
 }
-live(); setInterval(() => { if (!document.hidden && $('main').classList.contains('start')) { if (!calm.matches) live(); nextHint(); } }, 5600);
+demo(); setInterval(() => { if (!document.hidden && $('main').classList.contains('start')) { if (!calm.matches) demo(); nextHint(); } }, 5600);
 $('main').addEventListener('pointermove', e => {       // the scene leans a little towards the pointer, and buttons glow under it
   if (e.pointerType !== 'mouse' || calm.matches) return;
   const r = $('main').getBoundingClientRect(); $('main').style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3)); $('main').style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));

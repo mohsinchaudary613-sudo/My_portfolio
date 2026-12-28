@@ -32,12 +32,12 @@ export function namedBook(question) {
   return books.find(b => plain.includes(b.code) || b.titleWords.every(w => said.has(w))) ?? null;
 }
 
-// Returns { text, sources }: the passages for the model and the source name of each passage
+// Returns { text, items }: the passages for the model, and a short piece of each one that the page can show
 export function search(query, book = null) {
   const skip = new Set(book ? [...book.titleWords, ...words('book books notes')] : []);
   let q = [...new Set(words(query))];
   if (q.some(w => !skip.has(w))) q = q.filter(w => !skip.has(w));
-  if (q.length === 0) return { text: '', sources: [] };
+  if (q.length === 0) return { text: '', items: [] };
   const pool = book ? prepared.filter(p => bookOf(p.r) === book.name) : prepared;
 
   // Is the student asking for the list of units, chapters or topics of a book?
@@ -93,7 +93,7 @@ export function search(query, book = null) {
     perSource[key] = (perSource[key] ?? 0) + 1;
     best.push(d);
   }
-  return { sources: best.map(d => d.r.source_name), text: best.map((d, i) => '[' + (i + 1) + '] ' + d.r.course_code + ' ' + d.r.course_title + ' | ' + d.r.topic
+  return { items: best.map(d => ({ name: d.r.source_type === 'note' ? 'Notes: ' + String(d.r.topic).replace(/ \([^)]*\)$/, '') : d.r.source_name, url: d.r.source_url || '', text: String(d.r.content).slice(0, 450) + (String(d.r.content).length > 450 ? ' ...' : '') })), text: best.map((d, i) => '[' + (i + 1) + '] ' + d.r.course_code + ' ' + d.r.course_title + ' | ' + d.r.topic
     + '\nSource: ' + d.r.source_name + (d.r.source_url ? ' ' + d.r.source_url : '')
     + '\n' + String(d.r.content).slice(0, 1500)).join('\n\n') };
 }

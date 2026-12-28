@@ -30,6 +30,7 @@ function show(surah, from, to) {
   const label = surah.name + ', ayat ' + from + (last > from ? ' se ' + last : '');
   return {
     ok: true, label,
+    next: [last < all.length ? surah.name + ' ayat ' + (last + 1) : '', from > 1 ? surah.name + ' ayat ' + (from - 1) : ''].filter(Boolean),
     block: '**' + label + '**\n\n' + list.map(([ar, ur], i) => '> ' + ar + ' \ufd3f' + (from + i) + '\ufd3e\n\n' + ur).join('\n\n')
       + (last < Math.min(to, all.length) ? '\n\nEk dafa mein 7 ayat dikhti hain. Baqi ke liye ayat ' + (last + 1) + ' se poochein.' : ''),
     urdu: list.map(([, ur], i) => (from + i) + ': ' + ur).join('\n'),
