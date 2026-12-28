@@ -9,11 +9,15 @@ The portfolio website of Muhammad Mohsin, a freelance AI automation developer. I
 - **Interactive 3D hero:** a call, an AI agent, a calendar and an email, joined in a scene you can turn
 - **Workflow viewer:** five n8n workflows drawn step by step, with clean JSON to copy
 - **Voice agents:** four Retell AI agents, with interactive diagrams of two of them
-- **Projects:** including my live [Quranic Application](https://hafizmohsinai.netlify.app)
+- **Projects:** including my live [Quranic Application](https://hafizmohsinai.netlify.app) and [DAE ICT AI Assistant](https://daeictchatbot.netlify.app)
 - **Animated background:** coloured light that changes with each section
 - **Light and dark mode**
 - **Responsive layout** for mobile, tablet and desktop
 - **Contact form** that sends your message straight to me
+
+## Project code
+
+- [`chatbot`](chatbot): the web page of the DAE ICT AI Assistant
 
 ## Built with
 
