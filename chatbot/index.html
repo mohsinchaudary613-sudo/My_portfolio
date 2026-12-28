@@ -1777,7 +1777,7 @@ return Ve}()
 <script>(() => {
 'use strict';
 /* ---------- Settings you may change ---------- */
-const WEBHOOK = 'https://hafizsab-1.app.n8n.cloud/webhook/ab701be3-300a-4594-b4a2-d04f9da9718b/chat';
+const API = '/api/chat';
 const MAX_PHOTOS = 3, MAX_FILES = 5, MAX_MB = 25, FILE_LETTERS = 6000;
 const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
 const JSZIP = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
@@ -2095,6 +2095,8 @@ function retry() {
   if (chat.messages.at(-1)?.role === 'bot') chat.messages.pop();
   const m = chat.messages.at(-1); if (m) send(chat, m);
 }
+// The last few messages, so the assistant understands follow-up questions
+const recent = (c, m) => c.messages.slice(0, c.messages.indexOf(m)).filter(x => !x.error && x.text).slice(-6).map(x => ({ role: x.role === 'bot' ? 'assistant' : 'user', text: x.text.slice(0, 1500) }));
 async function send(c, m) {
   const stop = new AbortController(); waiting.set(c.id, stop); c.updated = Date.now(); save(c); pref.set('last', c.id);
   const slow = setTimeout(() => { const t = document.querySelector('.wait > span'); if (chat === c && t) t.textContent = 'Almost ready'; }, 7000);
@@ -2102,9 +2104,9 @@ async function send(c, m) {
   const timer = setTimeout(() => stop.abort('slow'), 120000);
   let reply;
   try {
-    const r = await fetch(WEBHOOK, {
+    const r = await fetch(API, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: stop.signal,
-      body: JSON.stringify({ action: 'sendMessage', sessionId: c.sessionId, chatInput: m.text, images: m.images || [], fileText: fileContext(c, m.text, m.docIds || []), fileNames: (m.files || []).filter(f => !f.thumb).map(f => f.name).join(', ') }),
+      body: JSON.stringify({ history: recent(c, m), chatInput: m.text, images: m.images || [], fileText: fileContext(c, m.text, m.docIds || []), fileNames: (m.files || []).filter(f => !f.thumb).map(f => f.name).join(', ') }),
     });
     if (!r.ok) throw new Error('server');
     let data = await r.json(); if (Array.isArray(data)) data = data[0];

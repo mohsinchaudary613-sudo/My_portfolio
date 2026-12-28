@@ -20,18 +20,25 @@ A study assistant for students of the Diploma of Associate Engineering in Inform
 
 ## How it works
 
-1. The web page sends the question to an n8n workflow.
+1. The web page sends the question to a Netlify Function.
 2. If there is a photo, a vision model reads it first.
-3. An AI agent searches the knowledge base and writes the answer.
-4. The page shows the answer.
+3. The function searches the knowledge base for the best passages.
+4. An AI model on Groq writes the answer from them, and the page shows it.
+
+The first version ran on an n8n workflow. This version runs without n8n.
 
 ## Built with
 
-HTML, CSS, JavaScript, n8n and Groq.
+HTML, CSS, JavaScript, Netlify Functions and Groq.
 
-## Run it on your computer
+## What is in this folder
 
-Download `index.html` and double-click it. Keep the internet on, because the answers come from the online workflow.
+- `index.html`: the web page
+- `server/chat.mjs`: takes the question and returns the answer
+- `server/search.mjs`: searches the knowledge base
+- `server/prompt.mjs`: the instructions for the assistant
+
+The knowledge base file is not included, so this folder shows how the project works but does not run by itself. The Groq key is kept in a private Netlify setting, never in the code.
 
 ## Good to know
 

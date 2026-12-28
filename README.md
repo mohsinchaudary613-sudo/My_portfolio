@@ -17,7 +17,7 @@ The portfolio website of Muhammad Mohsin, a freelance AI automation developer. I
 
 ## Project code
 
-- [`chatbot`](chatbot): the web page of the DAE ICT AI Assistant
+- [`chatbot`](chatbot): the web page and server code of the DAE ICT AI Assistant
 
 ## Built with
 
